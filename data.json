@@ -1,0 +1,323 @@
+{
+  "profil": {
+    "id_profil": 1,
+    "nom": "MOURAD",
+    "prenom": "Feras",
+    "objectif": "Devenir Machine Learning Engineer / Data Scientist en concevant, optimisant et déployant des architectures prédictives robustes de bout en bout, de l'ingénierie des données et la modélisation statistique avancée jusqu'à la mise en production de modèles d'IA scalables.",
+    "presentation": "Étudiant en Data Science aspirant à devenir Machine Learning Engineer, doté d'un solide bagage en mathématiques appliquées à l'Université de Lille. Passionné par les algorithmes de Machine Learning et l'architecture des systèmes de données, j'allie modélisation prédictive (Python, R, Scikit-learn, XGBoost), ingénierie des données (SQL, pipelines ETL) et optimisation logicielle numérique. Bilingue (Arabe/Français) et anglais courant (C1, TOEIC 920), je concilie rigueur mathématique et développement de solutions d'IA robustes.",
+    "contact": "feras.mourad.pro@gmail.com | +33 7 66 87 88 19 | Lille, France | github.com/FerasMOURAD | linkedin.com/in/feras-mourad",
+    "image": "assets/feras-mourad.jpg"
+  },
+  "competences": [
+    {
+      "id_competence": 1,
+      "nom_competence": "Business Intelligence & Reporting Décisionnel (Power BI, DAX, ETL, Tableaux de bord KPI)",
+      "obtenue_ou": "Université de Lille",
+      "quand": "2025-2027",
+      "ordre": 1,
+      "nom_competence_en": "Business Intelligence & Executive Reporting (Power BI, DAX, ETL, KPI Dashboards)",
+      "projets_qui_illustrent": [
+        {
+          "id_projet": 4,
+          "nom_projet": "Business Intelligence & Tableaux de Bord Power BI",
+          "Description": "Conception de tableaux de bord décisionnels interactifs sous Power BI : automatisation ETL Power Query (M), mesures DAX avancées, matrices hiérarchiques à mise en forme conditionnelle, treemaps et segments dynamiques multi-critères.",
+          "Outils_utilises": "Power BI, DAX, Power Query (M), Conditional Matrix, Treemap, ETL"
+        }
+      ]
+    },
+    {
+      "id_competence": 2,
+      "nom_competence": "Exploration de Données & Modélisation Prédictive (EDA, Machine Learning, Python, R, Feature Engineering)",
+      "obtenue_ou": "Université de Lille",
+      "quand": "2025-2027",
+      "ordre": 2,
+      "nom_competence_en": "Exploratory Data Analysis & Predictive Machine Learning (EDA, Python, R, Scikit-learn, Feature Engineering)",
+      "projets_qui_illustrent": [
+        {
+          "id_projet": 1,
+          "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+          "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
+          "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
+        },
+        {
+          "id_projet": 2,
+          "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+          "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
+          "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset"
+        }
+      ]
+    },
+    {
+      "id_competence": 3,
+      "nom_competence": "Architecture de Bases de Données & SQL Avancé (PostgreSQL, Modélisation relationnelle, Requêtes analytiques)",
+      "obtenue_ou": "Université de Lille",
+      "quand": "2025-2026",
+      "ordre": 3,
+      "nom_competence_en": "Relational Database Architecture & Advanced SQL (PostgreSQL, Analytical Queries, Schema Design)",
+      "projets_qui_illustrent": [
+        {
+          "id_projet": 1,
+          "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+          "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
+          "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
+        },
+        {
+          "id_projet": 3,
+          "nom_projet": "Relational Database Architecture & SQL Querying",
+          "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
+          "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization"
+        }
+      ]
+    },
+    {
+      "id_competence": 4,
+      "nom_competence": "Communication Scientifique & Pédagogie Quantitative (Anglais C1, Français C1, Restitution Métier)",
+      "obtenue_ou": "Université de Lille",
+      "quand": "2024-2027",
+      "ordre": 4,
+      "nom_competence_en": "Quantitative Communication & Stakeholder Alignment (English C1, French C1, Business Restitution)",
+      "projets_qui_illustrent": [
+        {
+          "id_projet": 2,
+          "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+          "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
+          "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset"
+        },
+        {
+          "id_projet": 3,
+          "nom_projet": "Relational Database Architecture & SQL Querying",
+          "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
+          "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization"
+        },
+        {
+          "id_projet": 4,
+          "nom_projet": "Business Intelligence & Tableaux de Bord Power BI",
+          "Description": "Conception de tableaux de bord décisionnels interactifs sous Power BI : automatisation ETL Power Query (M), mesures DAX avancées, matrices hiérarchiques à mise en forme conditionnelle, treemaps et segments dynamiques multi-critères.",
+          "Outils_utilises": "Power BI, DAX, Power Query (M), Conditional Matrix, Treemap, ETL"
+        }
+      ]
+    }
+  ],
+  "projets": [
+    {
+      "id_projet": 1,
+      "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+      "Date": "2026",
+      "Duree": "Projet Académique / SAE Capstone",
+      "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
+      "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr",
+      "Images_projet": "assets/projects/accidents/carte_victimes.png",
+      "id_profil": 1,
+      "ordre": 1,
+      "nom_projet_en": "Road Traffic Crash Modeling & Spatial Analytics",
+      "description_en": "Reverse-engineered relational database schemas and cleaned real national crash microdata (data.gouv.fr) across multi-table sources. Conducted spatial autocorrelation tests, multivariate linear regression, and geospatial mapping in R to identify crash hotspots. Trained and tuned supervised ML classifiers (Random Forest, XGBoost) in Python (scikit-learn) to predict injury severity levels.",
+      "duree_en": "Academic Capstone Project",
+      "competences": [
+        {
+          "id_competence": 2,
+          "nom_competence": "Exploration de Données & Modélisation Prédictive (EDA, Machine Learning, Python, R, Feature Engineering)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2027"
+        },
+        {
+          "id_competence": 3,
+          "nom_competence": "Architecture de Bases de Données & SQL Avancé (PostgreSQL, Modélisation relationnelle, Requêtes analytiques)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2026"
+        }
+      ]
+    },
+    {
+      "id_projet": 2,
+      "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+      "Date": "2026–2027",
+      "Duree": "En cours • Bientôt disponible",
+      "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
+      "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset",
+      "Images_projet": "assets/projects/credit-scoring/coming_soon.svg",
+      "id_profil": 1,
+      "ordre": 2,
+      "nom_projet_en": "Predictive Modeling & Credit Scoring",
+      "description_en": "Personal project currently in active development: building an exploratory analytics and credit default scoring pipeline (LendingClub dataset) using Support Vector Machines (SVM), cross-validation, and ROC-AUC evaluation. Code and benchmarks coming soon.",
+      "duree_en": "In Progress • Coming Soon",
+      "competences": [
+        {
+          "id_competence": 2,
+          "nom_competence": "Exploration de Données & Modélisation Prédictive (EDA, Machine Learning, Python, R, Feature Engineering)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2027"
+        },
+        {
+          "id_competence": 4,
+          "nom_competence": "Communication Scientifique & Pédagogie Quantitative (Anglais C1, Français C1, Restitution Métier)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2024-2027"
+        }
+      ]
+    },
+    {
+      "id_projet": 3,
+      "nom_projet": "Relational Database Architecture & SQL Querying",
+      "Date": "2026",
+      "Duree": "Projet Académique",
+      "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
+      "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization",
+      "Images_projet": "assets/projects/sql/mcd.png",
+      "id_profil": 1,
+      "ordre": 3,
+      "nom_projet_en": "Relational Database Architecture & SQL Querying",
+      "description_en": "Designed conceptual and logical data schemas with strict foreign key constraints and normalization standards across 10+ tables. Developed complex analytical SQL queries (multi-table joins, subqueries, window functions, and views) to enforce data integrity. Optimized query performance and implemented automated data validation checks to prevent transactional inconsistencies.",
+      "duree_en": "Academic Project",
+      "competences": [
+        {
+          "id_competence": 3,
+          "nom_competence": "Architecture de Bases de Données & SQL Avancé (PostgreSQL, Modélisation relationnelle, Requêtes analytiques)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2026"
+        },
+        {
+          "id_competence": 4,
+          "nom_competence": "Communication Scientifique & Pédagogie Quantitative (Anglais C1, Français C1, Restitution Métier)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2024-2027"
+        }
+      ]
+    },
+    {
+      "id_projet": 4,
+      "nom_projet": "Business Intelligence & Tableaux de Bord Power BI",
+      "Date": "2025",
+      "Duree": "Projet Personnel",
+      "Description": "Conception de tableaux de bord décisionnels interactifs sous Power BI : automatisation ETL Power Query (M), mesures DAX avancées, matrices hiérarchiques à mise en forme conditionnelle, treemaps et segments dynamiques multi-critères.",
+      "Outils_utilises": "Power BI, DAX, Power Query (M), Conditional Matrix, Treemap, ETL",
+      "Images_projet": "assets/projects/powerbi/dashboard_overview.jpg",
+      "id_profil": 1,
+      "ordre": 4,
+      "nom_projet_en": "Business Intelligence & Interactive Power BI Dashboards",
+      "description_en": "Designed interactive executive dashboards in Power BI featuring automated Power Query (M) ETL workflows, DAX KPI modeling, hierarchical matrices with conditional formatting, treemaps, and multi-criteria dynamic slicers.",
+      "duree_en": "Personal Project",
+      "competences": [
+        {
+          "id_competence": 1,
+          "nom_competence": "Business Intelligence & Reporting Décisionnel (Power BI, DAX, ETL, Tableaux de bord KPI)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2027"
+        },
+        {
+          "id_competence": 4,
+          "nom_competence": "Communication Scientifique & Pédagogie Quantitative (Anglais C1, Français C1, Restitution Métier)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2024-2027"
+        }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id_experience": 5,
+      "role": "Stagiaire Recherche Scientifique (Systèmes HPC & Traitement de Données)",
+      "role_en": "Scientific Research Intern (HPC Systems & Data Processing)",
+      "duree": "06/2026 – 08/2026",
+      "responsabilites": "Développement et optimisation de pipelines Python automatisés sur le cluster haute performance Grid5000. Implémentation d'algorithmes d'estimation de paramètres, analyse de corrélations multivariées et refactorisation modulaire couverte par tests unitaires pytest.",
+      "responsabilites_en": "Developed and optimized automated Python data pipelines to ingest, clean, and validate massive computational time series on the Grid5000 distributed HPC cluster. Implemented parameter estimation algorithms, conducted multivariate correlation analysis, and refactored scientific modules into clean OOP architectures with automated pytest suites.",
+      "id_entreprise": 5,
+      "nom_entreprise": "Laboratoire de Recherche CRIStAL",
+      "nom_entreprise_en": "CRIStAL Research Lab",
+      "adresse_entreprise": "Lille, France",
+      "adresse_entreprise_en": "Lille, France"
+    },
+    {
+      "id_experience": 4,
+      "role": "Tuteur en Mathématiques",
+      "role_en": "Mathematics Tutor",
+      "duree": "09/2024 - 06/2026",
+      "responsabilites": "Animation de séances de soutien en algèbre linéaire et analyse mathématique pour des étudiants. Développement de l'écoute active et de la vulgarisation quantitative.",
+      "responsabilites_en": "Delivered structured tutoring sessions in linear algebra and mathematical analysis for undergraduate students. Developed active listening and quantitative communication skills.",
+      "id_entreprise": 4,
+      "nom_entreprise": "Privé",
+      "nom_entreprise_en": "Private Tutoring",
+      "adresse_entreprise": "",
+      "adresse_entreprise_en": ""
+    },
+    {
+      "id_experience": 6,
+      "role": "Stagiaire Data Analyst (ETL & Business Intelligence)",
+      "role_en": "Data Analyst Intern (ETL & Business Intelligence)",
+      "duree": "06/2023 – 08/2023",
+      "responsabilites": "Automatisation de pipelines ETL multi-sources sous Power Query (M) sur des dizaines de milliers d'enregistrements (-30 % de temps de préparation). Conception et déploiement de 8 tableaux de bord Power BI (DAX) pour le suivi des ruptures de stock, des démarques et de la vélocité des ventes.",
+      "responsabilites_en": "Automated multi-source ETL extraction and deduplication across tens of thousands of operational records using Power Query (M), cutting manual data preparation by 30%. Designed and deployed 8 production Power BI dashboards with advanced DAX measures to monitor shrinkage, stockouts, and sales velocity.",
+      "id_entreprise": 6,
+      "nom_entreprise": "Bsat Supermarket",
+      "nom_entreprise_en": "Bsat Supermarket",
+      "adresse_entreprise": "Saïda, Liban",
+      "adresse_entreprise_en": "Saida, Lebanon"
+    },
+    {
+      "id_experience": 3,
+      "role": "Assistant Gestion de Données & Recrutement",
+      "role_en": "Data Management & Recruitment Assistant",
+      "duree": "06/2022 – 08/2022",
+      "responsabilites": "Audit, nettoyage, standardisation et maintenance de la base de données interne des candidats pour garantir l'intégrité, la traçabilité et l'exhaustivité des profils.",
+      "responsabilites_en": "Audited, standardized, and maintained an internal candidate database to guarantee data completeness, integrity, and traceability.",
+      "id_entreprise": 3,
+      "nom_entreprise": "AlWassim Career Leaders",
+      "nom_entreprise_en": "AlWassim Career Leaders",
+      "adresse_entreprise": "Cabinet de Recrutement & Conseil RH - Saïda, Liban",
+      "adresse_entreprise_en": "HR Consulting & Executive Search - Saida, Lebanon"
+    }
+  ],
+  "formations": [
+    {
+      "id_formation": 1,
+      "nom_formation": "Bachelor of Data Science",
+      "ou": "Université de Lille, France",
+      "annee_graduation": "2027",
+      "id_profil": 1,
+      "ordre": 1,
+      "nom_formation_en": "Bachelor of Data Science",
+      "ou_en": "University of Lille, France"
+    },
+    {
+      "id_formation": 3,
+      "nom_formation": "Baccalauréat Libanais — Sciences de la Vie (Mention Très Bien)",
+      "ou": "Lycée Rafic Hariri",
+      "annee_graduation": "",
+      "id_profil": 1,
+      "ordre": 2,
+      "nom_formation_en": "Lebanese Baccalaureate — Life Sciences (Highest Distinction)",
+      "ou_en": "Rafic Hariri High School"
+    }
+  ],
+  "certifications": [
+    {
+      "id_certif": 1,
+      "nom_certif": "Power BI Bootcamp (Udemy)",
+      "quand": "2025",
+      "description": "DAX avancé, modélisation relationnelle en étoile, Power Query ETL et création de dashboards KPI d'aide à la décision.",
+      "id_profil": 1,
+      "ordre": 1,
+      "nom_certif_en": "Power BI Bootcamp (Udemy)",
+      "description_en": "Advanced DAX, star schema relational modeling, Power Query ETL, and decision-support KPI dashboard creation."
+    },
+    {
+      "id_certif": 2,
+      "nom_certif": "Machine Learning & Data Science with R (Udemy)",
+      "quand": "2026",
+      "description": "Apprentissage supervisé et non-supervisé, manipulation avancée avec tidyverse et évaluation de métriques prédictives.",
+      "id_profil": 1,
+      "ordre": 2,
+      "nom_certif_en": "Machine Learning & Data Science with R (Udemy)",
+      "description_en": "Supervised and unsupervised learning, advanced data manipulation with tidyverse, and evaluation of predictive metrics."
+    },
+    {
+      "id_certif": 3,
+      "nom_certif": "Certification PIX - Niveau Avancé",
+      "quand": "2025",
+      "description": "Maîtrise validée des environnements numériques, de la gestion des données et de la cybersécurité.",
+      "id_profil": 1,
+      "ordre": 3,
+      "nom_certif_en": "PIX Certification - Advanced Level",
+      "description_en": "Demonstrated proficiency in digital environments, data management, and cybersecurity."
+    }
+  ]
+}

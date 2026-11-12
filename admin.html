@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration • Portfolio Feras MOURAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    <!-- Écran de Connexion Admin -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-icon">🔐</div>
+            <h2>Espace Administration</h2>
+            <p>Connectez-vous pour modifier la base de données du portfolio.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="admin-pass">Mot de passe administrateur :</label>
+                    <input type="password" id="admin-pass" placeholder="Entrez le mot de passe..." required autofocus>
+                    <small style="color:var(--text-muted); display:block; margin-top:0.4rem;">Mot de passe par défaut : <code>admin2026</code></small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Se connecter</button>
+            </form>
+            <div style="margin-top:1.5rem; text-align:center;">
+                <a href="index.html" style="color:var(--text-secondary); font-size:0.88rem;">← Retour au site public</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface d'Administration Principale -->
+    <div id="admin-app" style="display:none;">
+        <!-- Header Admin -->
+        <header class="admin-header">
+            <div class="container admin-header-container">
+                <div class="admin-brand">
+                    <span class="logo-accent">FM</span>
+                    <div>
+                        <span class="admin-title">Back-Office Portfolio</span>
+                        <span class="admin-badge">Mode Administrateur Actif</span>
+                    </div>
+                </div>
+
+                <div class="admin-header-actions">
+                    <a href="index.html" class="btn btn-sm btn-outline" target="_blank">👁️ Voir le site public</a>
+                    <button id="btn-logout" class="btn btn-sm btn-ghost">Déconnexion</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Corps Admin -->
+        <main class="container admin-main">
+            <!-- Navigation par Onglets -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="tab-profil">👤 Profil & Objectif</button>
+                <button class="admin-tab" data-tab="tab-projets">📂 Projets & Réalisations</button>
+                <button class="admin-tab" data-tab="tab-competences">🧠 Compétences</button>
+                <button class="admin-tab" data-tab="tab-parcours">💼 Expériences & Formations</button>
+            </div>
+
+            <!-- ONGLET 1 : PROFIL & OBJECTIF -->
+            <section id="tab-profil" class="tab-content active">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3>Modifier mon Profil & Objectif Professionnel</h3>
+                            <p>Ces informations s'affichent sur la page d'accueil de votre portfolio.</p>
+                        </div>
+                    </div>
+
+                    <form id="form-profil">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="profil-nom">Nom :</label>
+                                <input type="text" id="profil-nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profil-prenom">Prénom :</label>
+                                <input type="text" id="profil-prenom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profil-objectif-input">🎯 Objectif Professionnel (Recherche de stage / alternance) :</label>
+                            <textarea id="profil-objectif-input" rows="2" placeholder="Ex: Recherche d'un stage de 4 à 6 mois en Data / IA dès Mars 2026..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profil-pres-input">📝 Texte de Présentation :</label>
+                            <textarea id="profil-pres-input" rows="4" placeholder="Présentation détaillée de votre parcours et motivation..." required></textarea>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="profil-contact-input">Contact (Email | Téléphone | GitHub) :</label>
+                                <input type="text" id="profil-contact-input" placeholder="email@univ.fr | 06 00 00 00 00 | github.com/user" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profil-img-input">URL de la Photo de profil :</label>
+                                <input type="url" id="profil-img-input" placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">💾 Enregistrer dans la base de données</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ONGLET 2 : PROJETS -->
+            <section id="tab-projets" class="tab-content">
+                <!-- Formulaire d'ajout / modification de projet -->
+                <div class="admin-card mb-4">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3 id="project-form-title">Ajouter un nouveau Projet</h3>
+                            <p>Ajoutez une réalisation concrète et associez-lui les compétences démontrées.</p>
+                        </div>
+                        <button type="button" id="btn-cancel-project-edit" class="btn btn-sm btn-ghost" style="display:none;">Annuler la modification</button>
+                    </div>
+
+                    <form id="form-projet">
+                        <input type="hidden" id="projet-id-hidden">
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="proj-nom">Nom du Projet :</label>
+                                <input type="text" id="proj-nom" placeholder="Ex: SAE Accidents de la route, Moteur de Graphes..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="proj-date">Période / Date :</label>
+                                <input type="text" id="proj-date" placeholder="Ex: Mars 2026, Novembre 2025...">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="proj-duree">Durée / Contexte :</label>
+                                <input type="text" id="proj-duree" placeholder="Ex: 2 mois (SAE), Projet personnel...">
+                            </div>
+                            <div class="form-group">
+                                <label for="proj-outils">Outils & Langages utilisés (séparés par des virgules) :</label>
+                                <input type="text" id="proj-outils" placeholder="Ex: Python, Pandas, Scikit-Learn, Power BI, SQL">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="proj-desc">Description de la réalisation :</label>
+                            <textarea id="proj-desc" rows="3" placeholder="Expliquez ce que vous avez accompli, la problématique et le résultat..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="proj-image">URL de l'image d'illustration :</label>
+                            <input type="url" id="proj-image" placeholder="https://images.unsplash.com/...">
+                        </div>
+
+                        <!-- Section Bilingue Anglais (Optionnelle / Auto-traduite) -->
+                        <div class="bilingual-section">
+                            <div class="bilingual-header">
+                                <span>🇬🇧 Version Anglaise (affichée quand la langue EN est sélectionnée)</span>
+                                <button type="button" class="btn-translate" id="btn-trans-project" onclick="autoTranslateProject()">✨ Traduire automatiquement en anglais</button>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="proj-nom-en">Nom du Projet (EN) :</label>
+                                    <input type="text" id="proj-nom-en" placeholder="Ex: Road Traffic Crash Modeling...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="proj-duree-en">Durée / Contexte (EN) :</label>
+                                    <input type="text" id="proj-duree-en" placeholder="Ex: Academic Capstone Project...">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="proj-desc-en">Description détaillée (EN) :</label>
+                                <textarea id="proj-desc-en" rows="3" placeholder="Detailed project description in English..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Sélection des compétences BUT mobilisées (APC) -->
+                        <div class="form-group">
+                            <label>🎓 Compétences BUT démontrées par ce projet (Approche Par Compétences) :</label>
+                            <div id="project-competences-checkboxes" class="checkbox-grid">
+                                <!-- Rempli dynamiquement -->
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-save-project" class="btn btn-primary">➕ Ajouter ce projet à la BDD</button>
+                    </form>
+                </div>
+
+                <!-- Liste des projets existants -->
+                <div class="admin-card">
+                    <h3>Projets enregistrés dans la Base de Données</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:70px;">Ordre</th>
+                                    <th>ID</th>
+                                    <th>Nom du Projet</th>
+                                    <th>Période</th>
+                                    <th>Outils</th>
+                                    <th>Compétences liées</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-projects-table-body">
+                                <tr><td colspan="6" class="text-center">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONGLET 3 : COMPÉTENCES -->
+            <section id="tab-competences" class="tab-content">
+                <div class="admin-card mb-4">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3 id="comp-form-title">Ajouter une Compétence</h3>
+                            <p>Ajoutez une compétence au référentiel pour pouvoir ensuite la relier à vos projets.</p>
+                        </div>
+                        <button type="button" id="btn-cancel-comp-edit" class="btn btn-sm btn-ghost" style="display:none;">Annuler la modification</button>
+                    </div>
+
+                    <form id="form-competence">
+                        <input type="hidden" id="comp-id-hidden">
+                        <div class="form-grid-3">
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label for="comp-nom">Intitulé de la compétence :</label>
+                                <input type="text" id="comp-nom" placeholder="Ex: Modéliser et exploiter des entrepôts de données" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comp-ou">Lieu d'obtention :</label>
+                                <input type="text" id="comp-ou" value="IUT de Lille">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="comp-quand">Année / Période :</label>
+                            <input type="text" id="comp-quand" value="2025-2026">
+                        </div>
+
+                        <!-- Section Bilingue Anglais -->
+                        <div class="bilingual-section">
+                            <div class="bilingual-header">
+                                <span>🇬🇧 Version Anglaise</span>
+                                <button type="button" class="btn-translate" id="btn-trans-comp" onclick="autoTranslateCompetence()">✨ Traduire en anglais</button>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="comp-nom-en">Intitulé de la compétence (EN) :</label>
+                                <input type="text" id="comp-nom-en" placeholder="Ex: Predictive Modeling & Advanced SQL...">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-save-comp" class="btn btn-primary">➕ Ajouter la compétence</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Liste des Compétences dans la BDD</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:70px;">Ordre</th>
+                                    <th>ID</th>
+                                    <th>Intitulé</th>
+                                    <th>Lieu</th>
+                                    <th>Période</th>
+                                    <th>Projets qui l'illustrent</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-competences-table-body">
+                                <tr><td colspan="6" class="text-center">Chargement...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONGLET 4 : PARCOURS (EXPÉRIENCES & FORMATIONS) -->
+            <section id="tab-parcours" class="tab-content">
+                <!-- Expériences -->
+                <div class="admin-card mb-4">
+                    <div class="admin-card-header">
+                        <h3 id="exp-form-title">Ajouter une Expérience Professionnelle</h3>
+                        <button type="button" id="btn-cancel-exp-edit" class="btn btn-sm btn-ghost" style="display:none;">Annuler la modification</button>
+                    </div>
+                    <form id="form-experience">
+                        <input type="hidden" id="exp-id-hidden">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="exp-role">Rôle / Poste :</label>
+                                <input type="text" id="exp-role" placeholder="Ex: Stagiaire Data Analyst" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="exp-entreprise">Nom de l'Entreprise :</label>
+                                <input type="text" id="exp-entreprise" placeholder="Ex: Cristal Univ Lille, Decathlon..." required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="exp-adresse">Adresse / Ville :</label>
+                                <input type="text" id="exp-adresse" placeholder="Ex: Villeneuve-d'Ascq, Lille">
+                            </div>
+                            <div class="form-group">
+                                <label for="exp-duree">Période / Durée :</label>
+                                <input type="text" id="exp-duree" placeholder="Ex: Avril 2026 - Juin 2026">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exp-resp">Responsabilités & Missions :</label>
+                            <textarea id="exp-resp" rows="2" placeholder="Description des tâches accomplies..."></textarea>
+                        </div>
+
+                        <!-- Section Bilingue Anglais -->
+                        <div class="bilingual-section">
+                            <div class="bilingual-header">
+                                <span>🇬🇧 Version Anglaise</span>
+                                <button type="button" class="btn-translate" id="btn-trans-exp" onclick="autoTranslateExperience()">✨ Traduire en anglais</button>
+                            </div>
+                            <div class="form-group">
+                                <label for="exp-role-en">Rôle / Poste (EN) :</label>
+                                <input type="text" id="exp-role-en" placeholder="Ex: Data Science Intern, Mathematics Tutor...">
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="exp-entreprise-en">Nom de l'Entreprise (EN) :</label>
+                                    <input type="text" id="exp-entreprise-en" placeholder="Ex: CRIStAL Research Lab, University of Lille...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="exp-adresse-en">Adresse / Ville (EN) :</label>
+                                    <input type="text" id="exp-adresse-en" placeholder="Ex: Villeneuve-d'Ascq, France">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="exp-resp-en">Responsabilités & Missions (EN) :</label>
+                                <textarea id="exp-resp-en" rows="2" placeholder="Responsibilities and achievements in English..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-save-exp" class="btn btn-primary">➕ Ajouter l'expérience</button>
+                    </form>
+
+                    <h4 style="margin-top:2rem; margin-bottom:1rem;">Expériences actuelles :</h4>
+                    <div id="admin-experiences-list"></div>
+                </div>
+
+                <!-- Formations & Certifications -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h3>Formations & Certifications</h3>
+                    </div>
+
+                    <div class="parcours-grid">
+                        <!-- Formations -->
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h4 id="formation-form-title">+ Ajouter une Formation</h4>
+                                <button type="button" id="btn-cancel-formation-edit" class="btn btn-sm btn-ghost" style="display:none; font-size:0.78rem; padding:0.2rem 0.6rem;">Annuler</button>
+                            </div>
+                            <form id="form-formation" style="margin-top:1rem;">
+                                <input type="hidden" id="form-id-hidden">
+                                <div class="form-group">
+                                    <label for="form-nom">Diplôme :</label>
+                                    <input type="text" id="form-nom" placeholder="Ex: BUT Sciences des Données" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-ou">Établissement & Ville :</label>
+                                    <input type="text" id="form-ou" placeholder="Ex: IUT de Lille" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="form-annee">Année de fin :</label>
+                                    <input type="text" id="form-annee" placeholder="Ex: 2027">
+                                </div>
+                                <div class="bilingual-section" style="padding:0.8rem; margin:0.8rem 0;">
+                                    <div class="bilingual-header">
+                                        <span>🇬🇧 Version Anglaise</span>
+                                        <button type="button" class="btn-translate" id="btn-trans-form" onclick="autoTranslateFormation()">✨ Traduire</button>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="form-nom-en">Diplôme (EN) :</label>
+                                        <input type="text" id="form-nom-en" placeholder="Ex: Bachelor in Data Science">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label for="form-ou-en">Établissement (EN) :</label>
+                                        <input type="text" id="form-ou-en" placeholder="Ex: University of Lille, France">
+                                    </div>
+                                </div>
+                                <button type="submit" id="btn-save-formation" class="btn btn-sm btn-primary">Ajouter Formation</button>
+                            </form>
+
+                            <div id="admin-formations-list" style="margin-top:1.5rem;"></div>
+                        </div>
+
+                        <!-- Certifications -->
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h4 id="cert-form-title">+ Ajouter une Certification</h4>
+                                <button type="button" id="btn-cancel-cert-edit" class="btn btn-sm btn-ghost" style="display:none; font-size:0.78rem; padding:0.2rem 0.6rem;">Annuler</button>
+                            </div>
+                            <form id="form-certification" style="margin-top:1rem;">
+                                <input type="hidden" id="cert-id-hidden">
+                                <div class="form-group">
+                                    <label for="cert-nom">Intitulé de la Certification :</label>
+                                    <input type="text" id="cert-nom" placeholder="Ex: PIX, TOEIC, Certification Cloud..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cert-quand">Année / Date :</label>
+                                    <input type="text" id="cert-quand" placeholder="Ex: 2026">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cert-desc">Description / Score :</label>
+                                    <input type="text" id="cert-desc" placeholder="Ex: Score 850/990...">
+                                </div>
+                                <div class="bilingual-section" style="padding:0.8rem; margin:0.8rem 0;">
+                                    <div class="bilingual-header">
+                                        <span>🇬🇧 Version Anglaise</span>
+                                        <button type="button" class="btn-translate" id="btn-trans-cert" onclick="autoTranslateCertification()">✨ Traduire</button>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cert-nom-en">Intitulé (EN) :</label>
+                                        <input type="text" id="cert-nom-en" placeholder="Ex: PIX Certification - Advanced Level">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label for="cert-desc-en">Description (EN) :</label>
+                                        <input type="text" id="cert-desc-en" placeholder="Ex: Demonstrated proficiency in...">
+                                    </div>
+                                </div>
+                                <button type="submit" id="btn-save-cert" class="btn btn-sm btn-primary">Ajouter Certification</button>
+                            </form>
+
+                            <div id="admin-certifications-list" style="margin-top:1.5rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

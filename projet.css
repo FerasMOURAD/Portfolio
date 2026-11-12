@@ -1,0 +1,580 @@
+/* ============================================================
+   STYLES DE LA PAGE ÉTUDE DE CAS (CASE STUDY DÉDIÉE)
+   Feras MOURAD | Portfolio BUT SD
+   ============================================================ */
+
+.project-page-main {
+    padding: 7rem 0 5rem;
+}
+
+.case-study-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-cyan);
+    background: rgba(6, 182, 212, 0.08);
+    transform: translateX(-3px);
+}
+
+.back-arrow {
+    transition: transform 0.25s ease;
+}
+
+.back-btn:hover .back-arrow {
+    transform: translateX(-3px);
+}
+
+/* Hero Section */
+.case-study-hero {
+    margin-bottom: 3.5rem;
+}
+
+.cs-date {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 0.6rem;
+}
+
+.cs-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.5px;
+}
+
+.cs-lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 900px;
+    margin-bottom: 2.2rem;
+}
+
+/* Grille Récapitulative (Quick Specs) */
+.cs-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.cs-spec-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.cs-spec-card:hover {
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+}
+
+.cs-spec-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.cs-spec-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.cs-spec-value {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Visuel Principal */
+.cs-hero-image-wrapper {
+    width: 100%;
+    min-height: 360px;
+    max-height: 520px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.cs-hero-image {
+    max-width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+/* Figures & Visuels techniques dans les sections */
+.cs-figure-box {
+    margin: 1.75rem 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.cs-figure-box:hover {
+    border-color: var(--border-highlight);
+    box-shadow: var(--shadow-lg);
+}
+
+.cs-figure-box img {
+    max-width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.cs-figure-caption {
+    display: block;
+    margin-top: 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.cs-figures-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.75rem 0;
+}
+
+.cs-figures-grid .cs-figure-box {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .cs-figures-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sections de Contenu */
+.case-study-layout {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.cs-section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cs-section:last-of-type {
+    border-bottom: none;
+}
+
+.cs-section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cs-section-num {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    opacity: 0.85;
+}
+
+.cs-section-header h2 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.cs-section-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.cs-section-body p {
+    margin-bottom: 1.25rem;
+}
+
+.cs-section-body ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.5rem;
+}
+
+.cs-section-body ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.cs-section-body ul li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+    font-weight: bold;
+}
+
+/* Blocs Techniques / Points Clés */
+.cs-key-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin: 1.8rem 0;
+}
+
+.cs-point-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+
+.cs-point-card strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.cs-point-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+/* Section Compétences BUT SD (Highlight APC) */
+.cs-section-highlight {
+    background: rgba(99, 102, 241, 0.04);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    margin: 3rem 0;
+}
+
+.cs-competences-evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.cs-evidence-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    transition: var(--transition);
+}
+
+.cs-evidence-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+}
+
+.cs-evidence-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.cs-evidence-header h4 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.cs-evidence-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+/* Actions Footer & Pagination */
+.cs-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 2.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.cs-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.cs-nav-btn {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 0.85rem 1.4rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.cs-nav-btn:hover {
+    border-color: var(--accent-primary);
+    background: rgba(99, 102, 241, 0.08);
+    transform: translateY(-2px);
+}
+
+.cs-nav-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.cs-nav-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+/* ============================================================
+   TABLEAU DE BENCHMARK & PERFORMANCE
+   ============================================================ */
+.cs-table-container {
+    margin: 1.75rem 0;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-md);
+}
+
+.cs-benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+.cs-benchmark-table th {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.cs-benchmark-table td {
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    vertical-align: middle;
+}
+
+.cs-benchmark-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cs-benchmark-table tr.highlight-row {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.cs-benchmark-table tr.highlight-row td {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.cs-metric-val {
+    font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+    font-weight: 600;
+    color: var(--accent-cyan);
+}
+
+.cs-badge-gain {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.cs-badge-neutral {
+    display: inline-flex;
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-muted);
+}
+
+.cs-badge-warn {
+    display: inline-flex;
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+/* ============================================================
+   ACCORDÉON DE CODE & DÉTAILS ÉCONOMÉTRIQUES
+   ============================================================ */
+.cs-accordion {
+    margin: 1.75rem 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.cs-accordion[open] {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.cs-accordion-summary {
+    padding: 1rem 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.2s ease;
+}
+
+.cs-accordion-summary:hover {
+    background: rgba(99, 102, 241, 0.06);
+    color: var(--accent-cyan);
+}
+
+.cs-accordion-summary::after {
+    content: "▼";
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    transition: transform 0.25s ease;
+}
+
+.cs-accordion[open] .cs-accordion-summary::after {
+    transform: rotate(180deg);
+    color: var(--accent-primary);
+}
+
+.cs-accordion-content {
+    padding: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.cs-code-block {
+    background: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin-bottom: 0.85rem;
+}
+
+.cs-code-comment { color: #64748b; font-style: italic; }
+.cs-code-keyword { color: #818cf8; font-weight: 600; }
+.cs-code-func    { color: #38bdf8; }
+.cs-code-string  { color: #34d399; }
+.cs-code-number  { color: #f59e0b; }
+
+.cs-accordion-note {
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    padding-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+    .cs-hero-image-wrapper {
+        height: 250px;
+    }
+    .cs-specs-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cs-section-highlight {
+        padding: 1.5rem;
+    }
+    .cs-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+

@@ -1,506 +1,291 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio - TP3</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Feras MOURAD | Data Science & Machine Learning Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Feras MOURAD — Data Science & Machine Learning at the University of Lille. Projects in Machine Learning, Statistical Modeling, Python, SQL, and Power BI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!-- Navigation Header -->
+    <header class="navbar" id="main-navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="nav-logo" id="nav-logo">
+                <span class="logo-accent">FM</span>
+                <span class="logo-sub">Portfolio</span>
+            </a>
 
-    <!-- LIGHTBOX OVERLAY -->
-    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
-        <img id="lightbox-img" src="" alt="Zoom">
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#projets" class="nav-link">Projets</a>
+                <a href="#parcours" class="nav-link">Parcours</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" title="Changer le thème (Sombre/Clair)"
+                    aria-label="Toggle theme">
+                    <span class="theme-icon" id="theme-icon">🌙</span>
+                </button>
+                <button class="lang-toggle" id="lang-toggle" title="Switch language (FR / EN)"
+                    aria-label="Changer de langue">
+                    <span id="lang-label">🇬🇧 EN</span>
+                </button>
+                <a href="#contact" class="btn btn-sm btn-primary">Me contacter</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu mobile">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="status-badge" id="hero-status">
+                        <span class="pulse-dot"></span>
+                        <span>Disponible Mars 2027 • Data Science & Machine Learning</span>
+                    </div>
+
+                    <h1 class="hero-title" id="hero-name">
+                        <span class="gradient-text" id="profil-full-name">Feras MOURAD</span>
+                    </h1>
+
+                    <p class="hero-subtitle" id="profil-titre">
+                        Data Scientist & Data Analyst • <strong>Bachelor of Data Science</strong>
+                        - Université de Lille
+                    </p>
+
+                    <!-- Objectif Professionnel (En avant pour la SAE) -->
+                    <div class="objective-card" id="profil-objective-card">
+                        <div class="objective-icon">🎯</div>
+                        <div class="objective-content">
+                            <span class="objective-label">Mon Objectif Professionnel</span>
+                            <p class="objective-text" id="profil-objectif">Devenir Machine Learning Engineer / Data
+                                Scientist en concevant, optimisant et déployant des architectures prédictives robustes
+                                de bout en bout, de l'ingénierie des données et la modélisation statistique avancée
+                                jusqu'à la mise en production de modèles d'IA scalables.</p>
+                        </div>
+                    </div>
+
+                    <p class="hero-bio" id="profil-presentation">Étudiant en Data Science aspirant à devenir Machine Learning Engineer, doté d'un solide bagage en mathématiques appliquées à l'Université de Lille. Passionné par les algorithmes de Machine Learning et l'architecture des systèmes de données, j'allie modélisation prédictive (Python, R, Scikit-learn, XGBoost), ingénierie des données (SQL, pipelines ETL) et optimisation logicielle numérique. Bilingue (Arabe/Français) et anglais courant (C1, TOEIC 920), je concilie rigueur mathématique et développement de solutions d'IA robustes.</p>
+
+                    <div class="hero-cta">
+                        <a href="#projets" class="btn btn-primary" id="hero-cta-btn1">Explorer mes réalisations ↓</a>
+                        <a href="#parcours" class="btn btn-outline" id="hero-cta-btn2">Mon parcours</a>
+                        <a href="https://github.com/FerasMOURAD" target="_blank" rel="noopener" class="btn btn-ghost"
+                            id="hero-github-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/feras-mourad" target="_blank" rel="noopener"
+                            class="btn btn-ghost" id="hero-linkedin-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="profile-card-wrapper">
+                        <div class="profile-card">
+                            <div class="profile-image-container">
+                                <img src="assets/feras-mourad.jpg" alt="Photo de profil de Feras MOURAD"
+                                    id="profil-image" class="profile-image">
+                                <div class="profile-ring"></div>
+                            </div>
+                            <div class="profile-card-info">
+                                <h3 id="card-name">Feras MOURAD</h3>
+                                <p class="card-role">Sciences des Données & IA</p>
+                                <div class="card-tags">
+                                    <span class="badge">Python</span>
+                                    <span class="badge">R</span>
+                                    <span class="badge">SQL</span>
+                                    <span class="badge">Power BI (DAX)</span>
+                                    <span class="badge">Machine Learning</span>
+                                </div>
+                            </div>
+                            <div class="profile-card-contact" id="profil-contact-list">
+                                <div class="contact-item">
+                                    <span class="icon">📍</span>
+                                    <span>Lille, France</span>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="icon">✉️</span>
+                                    <a href="mailto:feras.mourad.pro@gmail.com"
+                                        id="profil-email">feras.mourad.pro@gmail.com</a>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="icon">📱</span>
+                                    <span id="profil-tel">07 66 87 88 19</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Réalisations & Projets Techniques -->
+        <section class="section" id="projets">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Réalisations & Travaux</span>
+                    <h2 class="section-title">Projets Techniques & Académiques</h2>
+                    <p class="section-intro">
+                        Découvrez mes réalisations techniques. Cliquez sur un projet pour explorer l'étude de cas détaillée.
+                    </p>
+                </div>
+
+                <!-- Grille des projets -->
+                <div class="projects-grid" id="projets-list">
+                    <div class="loading-spinner">Chargement des projets depuis la base de données...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parcours : Formations & Expériences Section -->
+        <section class="section section-alt" id="parcours">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Trajectoire</span>
+                    <h2 class="section-title">Formations, Expériences & Certifications</h2>
+                    <p class="section-intro">
+                        Mon parcours académique, mes expériences professionnelles en entreprise et mes certifications.
+                    </p>
+                </div>
+
+                <div class="parcours-grid">
+                    <!-- Colonne Expériences -->
+                    <div class="parcours-col">
+                        <div class="col-header">
+                            <span class="col-icon">💼</span>
+                            <h3>Expériences Professionnelles</h3>
+                        </div>
+                        <div class="timeline" id="experiences-list">
+                            <div class="loading-spinner">Chargement des expériences...</div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Formations & Certifications -->
+                    <div class="parcours-col">
+                        <div class="col-header">
+                            <span class="col-icon">🎓</span>
+                            <h3>Formations & Diplômes</h3>
+                        </div>
+                        <div class="timeline" id="formations-list">
+                            <div class="loading-spinner">Chargement des formations...</div>
+                        </div>
+
+                        <div class="col-header mt-4">
+                            <span class="col-icon">🏅</span>
+                            <h3>Certifications Obtenues</h3>
+                        </div>
+                        <div class="certifications-list" id="certifications-list">
+                            <div class="loading-spinner">Chargement des certifications...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-header">
+                        <span class="section-subtitle">Me Contacter</span>
+                        <h2>Discutons de vos projets Data</h2>
+                        <p>Toujours ouvert aux échanges techniques et aux opportunités professionnelles. Mes coordonnées
+                            sont à votre disposition ci-dessous.</p>
+                    </div>
+
+                    <div class="contact-methods">
+                        <a href="mailto:feras.mourad.pro@gmail.com" class="contact-method-card">
+                            <div class="method-icon">✉️</div>
+                            <div class="method-info">
+                                <span class="method-title">Email Professionnel</span>
+                                <span class="method-val">feras.mourad.pro@gmail.com</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:0766878819" class="contact-method-card">
+                            <div class="method-icon">📞</div>
+                            <div class="method-info">
+                                <span class="method-title">Téléphone</span>
+                                <span class="method-val">+33 7 66 87 88 19</span>
+                            </div>
+                        </a>
+
+                        <a href="https://linkedin.com/in/feras-mourad" target="_blank" rel="noopener"
+                            class="contact-method-card" id="contact-linkedin-link">
+                            <div class="method-icon icon-linkedin">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <span class="method-title">LinkedIn</span>
+                                <span class="method-val">in/feras-mourad</span>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com/FerasMOURAD" target="_blank" rel="noopener"
+                            class="contact-method-card">
+                            <div class="method-icon icon-github">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <span class="method-title">GitHub</span>
+                                <span class="method-val">github.com/FerasMOURAD</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Détail Projet -->
+    <div class="modal" id="project-modal" aria-hidden="true">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-dialog">
+            <button class="modal-close" id="modal-close" aria-label="Fermer la boîte de dialogue">✕</button>
+            <div class="modal-body" id="modal-content">
+                <!-- Rempli dynamiquement en JS -->
+            </div>
+        </div>
     </div>
 
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#" onclick="naviguerVers('accueil')">Feras MOURAD</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="naviguerVers('accueil')">Accueil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="naviguerVers('cv')">Mon CV</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="naviguerVers('projets')">Projets</a></li>
-                </ul>
-            </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <p>© 2026 Feras MOURAD • Bachelor of Data Science • Université de Lille</p>
+            <p class="footer-sub">Portfolio Data Science • Université de Lille • <a
+                    href="admin.html" style="color:inherit; opacity:0.55; text-decoration:none;" title="Administration">Admin</a></p>
         </div>
-    </nav>
+    </footer>
 
-    <!-- ACCUEIL -->
-    <section id="accueil" class="active container">
-        <div class="row align-items-center">
-            <div class="col-md-4 text-center mb-4">
-                <img src="images/fm.jpeg" alt="Feras MOURAD" class="profile-img">
-            </div>
-            <div class="col-md-5">
-                <h1 class="display-4">Feras MOURAD</h1>
-                <p class="lead">Étudiant en Sciences des Données | Université de Lille</p>
-                <hr class="my-4">
-                <p>
-                    Bienvenue sur mon portfolio. Étudiant en BUT Sciences des Données à l'Université de Lille,
-                    passionné par la data
-                    et l'IA appliquée, je transforme des données brutes en insights actionnables via Power BI, Python et
-                    SQL. Orienté résultats, curieux et rigoureux, avec un goût prononcé pour l'optimisation des
-                    traitements et la modélisation.
-                </p>
-                <button class="btn btn-primary" onclick="naviguerVers('cv')">Voir mon Parcours</button>
-            </div>
-            <div class="col-md-3">
-                <aside class="contact-card">
-                    <h4>Contact</h4>
-                    <ul class="list-unstyled">
-                        <li><i class="fas fa-envelope"></i> <a href="mailto:feras.mourad.pro@gmail.com"
-                                style="color: inherit; text-decoration: none;">feras.mourad.pro@gmail.com</a></li>
-                        <li><i class="fas fa-phone"></i> <a href="tel:+33766878819"
-                                style="color: inherit; text-decoration: none;">07 66 87 88 19</a></li>
-                        <li><i class="fas fa-map-marker-alt"></i> Lille, France</li>
-                        <li><i class="fab fa-linkedin"></i><a href="https://linkedin.com/in/feras-mourad"
-                                style="color: inherit; text-decoration: none;">Mon LinkedIn</a></li>
-                        <li><i class="fab fa-github"></i><a href="https://github.com/FerasMourad"
-                                style="color: inherit; text-decoration: none;">Mon GitHub</a></li>
-                    </ul>
-                </aside>
-            </div>
-        </div>
-    </section>
-
-    <!-- CV -->
-    <section id="cv" class="container">
-        <h2 class="text-center mb-4">Curriculum Vitae</h2>
-        <div class="text-center mb-4">
-            <button class="btn btn-outline-primary me-2" onclick="afficherCV('fr')">Français 🇫🇷</button>
-            <button class="btn btn-outline-secondary" onclick="afficherCV('en')">English 🇬🇧</button>
-        </div>
-        <div id="contenu-cv">
-            <p class="text-center" style="color: rgba(255,255,255,0.5);">Sélectionnez une langue ci-dessus.</p>
-        </div>
-        <div class="mt-4 text-center">
-            <button class="btn btn-secondary" onclick="naviguerVers('accueil')">← Retour Accueil</button>
-        </div>
-    </section>
-
-    <!-- PROJETS HUB -->
-    <section id="projets" class="container">
-        <div class="projects-hub-title">
-            <h2>Mes Projets</h2>
-            <p>Découvrez mes réalisations techniques. Cliquez sur un projet pour en savoir plus.</p>
-        </div>
-        <div class="row g-4 justify-content-center">
-            <div class="col-md-6 col-lg-5">
-                <div class="project-card" onclick="naviguerVers('projet-aeroline')">
-                    <img src="images/BDD/mcd.png" alt="Projet AEROLINE" class="project-card-thumb">
-                    <div class="project-card-body">
-                        <p class="card-tech">PostgreSQL &#8226; Modélisation &#8226; Web</p>
-                        <h3>Système d'Information Aérien (AEROLINE)</h3>
-                        <p>Conception d'une architecture de base de données complexe pour gérer vols, équipages,
-                            passagers et billetterie.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-5">
-                <div class="project-card" onclick="naviguerVers('projet-shogi')">
-                    <img src="images/Hasami/shogi_interface.png" alt="Projet Hasami Shogi" class="project-card-thumb"
-                        onerror="this.style.background='linear-gradient(135deg, #667eea, #764ba2)'; this.style.height='220px'; this.src='';">
-                    <div class="project-card-body">
-                        <p class="card-tech">Langage C &#8226; Algorithmique &#8226; Tests</p>
-                        <h3>Jeu Hasami Shogi en C</h3>
-                        <p>Implémentation complète d'un jeu de plateau stratégique avec logique de capture par
-                            encadrement et validation automatisée.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-5">
-                <div class="project-card" onclick="naviguerVers('projet-graphes')">
-                    <img src="images/Graphes/thumbnail_graphe.png" alt="Projet Graphes" class="project-card-thumb">
-                    <div class="project-card-body">
-                        <p class="card-tech">Langage C &#8226; Algorithmique &#8226; Ordonnancement</p>
-                        <h3>Graphes et Ordonnancements</h3>
-                        <p>Implémentation d'algorithmes de graphes pour le calcul du chemin critique et la visualisation
-                            interactive de l'ordonnancement de tâches.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="mt-5 text-center">
-            <button class="btn btn-secondary" onclick="naviguerVers('accueil')">&#8592; Retour Accueil</button>
-        </div>
-    </section>
-
-    <!-- SOUS-PAGE CERTIFICATIONS -->
-    <section id="certifications" class="container">
-        <button class="btn-back-projects" onclick="naviguerVers('cv')">
-            <i class="fas fa-arrow-left"></i> Retour au CV
-        </button>
-        <div class="project-hero text-center mb-5 mt-4">
-            <h2 class="display-5 fw-bold">Mes Certifications</h2>
-            <p class="tech-stack">Validation des acquis & Formations continues</p>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-            <!-- Emplacement pour la certification Kanz AI -->
-            <div class="col-md-8 col-lg-6">
-                <div class="project-section-block text-center p-4">
-                    <h3 class="mb-4">Kanz AI Hackathon (2026)</h3>
-                    <div
-                        style="border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; background: #fff;">
-                        <img src="images/certifications/kanz-1.jpg" alt="Certification Kanz AI" class="img-fluid"
-                            style="width: 100%; height: auto; cursor: pointer; transition: transform 0.3s ease;"
-                            onclick="openLightbox(this.src)" onmouseover="this.style.transform='scale(1.02)'"
-                            onmouseout="this.style.transform='scale(1)'">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emplacement pour la certification Power BI -->
-            <div class="col-md-8 col-lg-6">
-                <div class="project-section-block text-center p-4">
-                    <h3 class="mb-4">Power BI (UDEMY)</h3>
-                    <div
-                        style="border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; background: #fff;">
-                        <img src="images/certifications/powerbi-1.jpg" alt="Certification Power BI" class="img-fluid"
-                            style="width: 100%; height: auto; cursor: pointer; transition: transform 0.3s ease;"
-                            onclick="openLightbox(this.src)" onmouseover="this.style.transform='scale(1.02)'"
-                            onmouseout="this.style.transform='scale(1)'">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Emplacement pour PIX -->
-            <div class="col-md-8 col-lg-6">
-                <div class="project-section-block text-center p-4">
-                    <h3 class="mb-4">PIX Niveau Avancé (2025)</h3>
-                    <div
-                        style="border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; background: #fff;">
-                        <img src="images/certifications/pix-1.jpg" alt="Certification PIX" class="img-fluid"
-                            style="width: 100%; height: auto; cursor: pointer; transition: transform 0.3s ease;"
-                            onclick="openLightbox(this.src)" onmouseover="this.style.transform='scale(1.02)'"
-                            onmouseout="this.style.transform='scale(1)'">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SOUS-PAGE AEROLINE -->
-    <section id="projet-aeroline" class="container">
-        <button class="btn-back-projects" onclick="naviguerVers('projets')">
-            <i class="fas fa-arrow-left"></i> Retour aux Projets
-        </button>
-        <div class="project-hero">
-            <h2>Système d'Information Aérien (AEROLINE)</h2>
-            <p class="tech-stack">PostgreSQL &#8226; Modélisation de Données &#8226; Architecture Web</p>
-            <span class="mention-binome">&#128101; Projet académique réalisé en binôme</span>
-            <p class="project-desc">
-                Conception et développement d'un système de gestion de base de données complexe pour une compagnie
-                aérienne.
-                L'objectif principal était de modéliser une architecture robuste sous PostgreSQL permettant de gérer les
-                interactions
-                entre les vols, les équipages, les passagers et la billetterie.
-            </p>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block text-center">
-            <h3>Modélisation Conceptuelle et Logique</h3>
-            <div class="mcd-container">
-                <img src="images/BDD/mcd.png" alt="MCD AEROLINE" class="project-img mb-3">
-            </div>
-            <ul class="text-start" style="max-width: 700px; margin: 0 auto 1.5rem;">
-                <li>Création de plus de 10 entités interconnectées (Vols, Avions, Employés, Billets, etc.).</li>
-                <li>Gestion stricte des cardinalités et des contraintes d'intégrité référentielle.</li>
-            </ul>
-            <button class="btn-mld-toggle" onclick="toggleMLD()">
-                <i class="fas fa-database"></i> Voir le Schéma Relationnel (MLD)
-                <span class="chevron">&#9660;</span>
-            </button>
-            <div id="mld-accordion" class="mld-content">
-                <div class="mld-card text-start">
-                    <p style="color: var(--text-muted); font-style: italic; margin-bottom: 1rem;">Légende : <span
-                            class="pk">PK</span> = Clé Primaire, <span class="fk">FK</span> = Clé Étrangère (#), DMS =
-                        Date de Mise en Service</p>
-                    <p><span class="entity-name">PAYS</span> (<span class="pk">ID_pays [PK]</span>, Nom)</p>
-                    <p><span class="entity-name">TYPE_AVION</span> (<span class="pk">Code_type [PK]</span>, Fabricant,
-                        Modèle, Nb_sièges)</p>
-                    <p><span class="entity-name">AEROPORT</span> (<span class="pk">Code_IATA [PK]</span>, Ville, Nom)
-                    </p>
-                    <p><span class="entity-name">FONCTION</span> (<span class="pk">ID_fonction [PK]</span>, Libellé)</p>
-                    <p><span class="entity-name">PASSAGER</span> (<span class="pk">ID_passager [PK]</span>, Nom, Prénom,
-                        Date_Naiss, Tel, email)</p>
-                    <p><span class="entity-name">COMPAGNIE</span> (<span class="pk">ID_compagnie [PK]</span>, Nom, <span
-                            class="fk">#ID_pays [FK → PAYS]</span>)</p>
-                    <p><span class="entity-name">AVION</span> (<span class="pk">ID_avion [PK]</span>, DMS, <span
-                            class="fk">#ID_compagnie [FK → COMPAGNIE]</span>, <span class="fk">#Code_type [FK →
-                            TYPE_AVION]</span>)</p>
-                    <p><span class="entity-name">EMPLOYE</span> (<span class="pk">ID_employé [PK]</span>, Nom, Prénom,
-                        Num_poste, <span class="fk">#ID_compagnie [FK → COMPAGNIE]</span>, <span class="fk">#ID_fonction
-                            [FK → FONCTION]</span>)</p>
-                    <p><span class="entity-name">FIDELITE</span> (<span class="pk">ID_compte [PK]</span>, SoldeMiles,
-                        Statut, DateAdhesion, <span class="fk">#ID_passager [FK → PASSAGER]</span>)</p>
-                    <p><span class="entity-name">VOL</span> (<span class="pk">ID_vol [PK]</span>, Ref_vol, Date_départ,
-                        Date_arrivée, Statut_de_vol, <span class="fk">#Code_IATA_depart [FK → AEROPORT]</span>, <span
-                            class="fk">#Code_IATA_arrivee [FK → AEROPORT]</span>, <span class="fk">#ID_avion [FK →
-                            AVION]</span>)</p>
-                    <p><span class="entity-name">MAINTENANCE</span> (<span class="pk">ID_maintenance [PK]</span>,
-                        Date_entretien, Rapport, <span class="fk">#ID_employé [FK → EMPLOYE]</span>, <span
-                            class="fk">#ID_avion [FK → AVION]</span>)</p>
-                    <p><span class="entity-name">BILLET</span> (<span class="pk">ID_billet [PK]</span>, Date, Num_siège,
-                        Validation, Classe, <span class="fk">#ID_passager [FK → PASSAGER]</span>, <span
-                            class="fk">#ID_vol [FK → VOL]</span>, <span class="fk">#ID_employé [FK → EMPLOYE]</span>)
-                    </p>
-                    <p><span class="entity-name">GESTION_BAGAGES</span> (<span class="pk">ID_bagage [PK]</span>, Poids,
-                        Statut, <span class="fk">#ID_billet [FK → BILLET]</span>)</p>
-                    <p><span class="entity-name">AFFECTATION_EQUIPAGE</span> (Rôle, Responsable, <span
-                            class="pk fk">#ID_vol [PK, FK → VOL]</span>, <span class="pk fk">#ID_employé [PK, FK →
-                            EMPLOYE]</span>)</p>
-                    <p><span class="entity-name">CERTIFICATION</span> (Date_obtention, Libelle, <span
-                            class="pk fk">#ID_employé [PK, FK → EMPLOYE]</span>, <span class="pk fk">#Code_type [PK, FK
-                            → TYPE_AVION]</span>)</p>
-                    <p><span class="entity-name">PARTICIPE</span> (<span class="pk fk">#ID_employé [PK, FK →
-                            EMPLOYE]</span>, <span class="pk fk">#ID_maintenance [PK, FK → MAINTENANCE]</span>)</p>
-                </div>
-            </div>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <h3>Consultation et Jointures SQL complexes</h3>
-            <ul class="mb-4">
-                <li>Mise en place de vues dynamiques pour afficher le planning des vols.</li>
-                <li>Utilisation de jointures (<code>JOIN</code>) pour agréger les données de l'équipage, de l'avion et
-                    des passagers sur une seule vue détaillée en fonction de l'ID du vol.</li>
-            </ul>
-            <div class="row g-4">
-                <div class="col-md-6"><img src="images/BDD/liste_vols.png" alt="Planning des Vols" class="project-img">
-                </div>
-                <div class="col-md-6"><img src="images/BDD/details_vol.png" alt="Détails d'un vol" class="project-img">
-                </div>
-            </div>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-7">
-                    <div class="img-crop-footer">
-                        <img src="images/BDD/gestion_rh.png" alt="Gestion RH et Flotte" class="project-img"
-                            style="border:none;box-shadow:none;border-radius:0;">
-                    </div>
-                </div>
-                <div class="col-md-5">
-                    <h3>Gestion des Ressources Humaines (CRUD)</h3>
-                    <ul>
-                        <li>Développement d'interfaces d'administration pour l'insertion (<code>INSERT</code>) et la
-                            mise à jour (<code>UPDATE</code>) des employés.</li>
-                        <li>Attribution de rôles et de certifications avec vérification des clés étrangères pour
-                            garantir la cohérence de la base.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-5">
-                    <h3>Processus Métier et Transactions</h3>
-                    <ul>
-                        <li>Implémentation de la logique de vente de billets liés à un vol spécifique.</li>
-                        <li>Enregistrement des bagages avec calcul des contraintes de poids, impactant directement les
-                            tables liées aux passagers et aux vols.</li>
-                    </ul>
-                </div>
-                <div class="col-md-7">
-                    <div class="img-crop-footer">
-                        <img src="images/BDD/gestion_billets.png" alt="Gestion des Billets et Bagages"
-                            class="project-img" style="border:none;box-shadow:none;border-radius:0;">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="mt-5 text-center">
-            <button class="btn btn-secondary" onclick="naviguerVers('projets')">&#8592; Retour aux Projets</button>
-        </div>
-    </section>
-
-    <!-- SOUS-PAGE HASAMI SHOGI -->
-    <section id="projet-shogi" class="container">
-        <button class="btn-back-projects" onclick="naviguerVers('projets')">
-            <i class="fas fa-arrow-left"></i> Retour aux Projets
-        </button>
-        <div class="project-hero">
-            <h2>Jeu de Plateau Stratégique : Hasami Shogi</h2>
-            <p class="tech-stack">Langage C &#8226; Algorithmique &#8226; Tests (Valgrind)</p>
-            <p class="project-desc">
-                Implémentation complète d'un jeu de plateau en langage C respectant strictement un cahier des charges
-                complexe.
-                Ce projet met l'accent sur la rigueur algorithmique, la gestion de la mémoire et la validation par des
-                tests automatisés.
-            </p>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-7">
-                    <img src="images/Hasami/shogi_interface.png" alt="Interface console du Hasami Shogi"
-                        class="project-img"
-                        onerror="this.style.background='linear-gradient(135deg, #667eea, #764ba2)'; this.style.height='400px'; this.style.borderRadius='14px'; this.src='';">
-                </div>
-                <div class="col-md-5">
-                    <h3>Interface Console et Jouabilité</h3>
-                    <ul>
-                        <li>Affichage dynamique du plateau en ligne de commande avec mise à jour en temps réel des
-                            scores.</li>
-                        <li>Gestion de la saisie utilisateur sécurisée (coordonnées alphanumériques) pour le déplacement
-                            des pions.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-5">
-                    <h3>Algorithmique et Mécanique de Capture</h3>
-                    <ul>
-                        <li>Développement d'une logique complexe pour vérifier la validité des déplacements et exécuter
-                            les <strong style="color: #f59e0b;">captures par encadrement</strong>.</li>
-                        <li>Contrôle strict des limites du tableau et parcours directionnel optimisé (boucles
-                            <code>while</code>).
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-md-7">
-                    <img src="images/Hasami/shogi_code.png" alt="Code C de la logique de capture" class="project-img"
-                        onerror="this.style.background='linear-gradient(135deg, #667eea, #764ba2)'; this.style.height='400px'; this.style.borderRadius='14px'; this.src='';">
-                </div>
-            </div>
-        </div>
-        <hr class="project-divider">
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-7">
-                    <img src="images/Hasami/shogi_valgrind.png" alt="Résultat Valgrind - 0 fuites mémoire"
-                        class="project-img"
-                        onerror="this.style.background='linear-gradient(135deg, #667eea, #764ba2)'; this.style.height='400px'; this.style.borderRadius='14px'; this.src='';">
-                </div>
-                <div class="col-md-5">
-                    <h3>Validation et Gestion de la Mémoire</h3>
-                    <ul>
-                        <li>Analyse approfondie avec <strong style="color: #4facfe;">Valgrind</strong> certifiant
-                            l'absence totale de fuites mémoire (<code>0 leaks possible</code>).</li>
-                        <li>Validation de la robustesse globale de l'application via des <strong>tests
-                                automatisés</strong> par redirection de flux.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="mt-5 text-center" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-            <button class="btn btn-secondary" onclick="naviguerVers('projets')">&#8592; Retour aux Projets</button>
-            <a href="https://github.com/FerasMOURAD/Hasami-Shogi-C" target="_blank" class="btn btn-secondary"
-                style="background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
-                <i class="fab fa-github"></i> Voir le code source sur GitHub
-            </a>
-        </div>
-    </section>
-
-    <!-- SOUS-PAGE GRAPHES & ORDONNANCEMENT -->
-    <section id="projet-graphes" class="container">
-        <button class="btn-back-projects" onclick="naviguerVers('projets')">
-            <i class="fas fa-arrow-left"></i> Retour aux Projets
-        </button>
-
-        <div class="project-hero">
-            <h2>Graphes et Ordonnancements</h2>
-            <p class="tech-stack">Langage C &#8226; Algorithmique &#8226; Ordonnancement</p>
-            <p class="project-desc">
-                Implémentation en C d'un programme d'ordonnancement de projets à partir d'un graphe de tâches.
-                Le programme calcule automatiquement les dates au plus tôt, les dates au plus tard, les marges
-                et identifie les tâches critiques afin de déterminer la durée minimale du projet.
-            </p>
-            <img src="images/Graphes/thumbnail_graphe.png" alt="Visualisation du graphe"
-                style="max-height: 340px; width: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); margin-top: 1.5rem;">
-        </div>
-
-        <hr class="project-divider">
-
-        <!-- Bellman : texte gauche / image droite -->
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-5">
-                    <h3>Calcul des dates (Bellman)</h3>
-                    <ul>
-                        <li>Implémentation en C du calcul des dates au plus tôt et au plus tard.</li>
-                        <li>Utilisation de la liste des prédécesseurs pour parcourir les dépendances entre tâches.</li>
-                        <li>Calcul de la durée minimale du projet à partir de la tâche finale.</li>
-                        <li>Base du programme pour identifier ensuite les marges et les tâches critiques.</li>
-                    </ul>
-                </div>
-                <div class="col-md-7">
-                    <img src="images/Graphes/Bellman.png" alt="Algorithme de Bellman" class="project-img">
-                </div>
-            </div>
-        </div>
-
-        <hr class="project-divider">
-
-        <!-- Structs : image gauche / texte droite -->
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-7">
-                    <img src="images/Graphes/structs.png" alt="Structures de données" class="project-img">
-                </div>
-                <div class="col-md-5">
-                    <h3>Structures de Données</h3>
-                    <ul>
-                        <li>Représentation du graphe avec un tableau de tâches.</li>
-                        <li>Chaque tâche contient son identifiant, sa durée, sa date au plus tôt, sa date au plus tard
-                            et ses prédécesseurs.</li>
-                        <li>Utilisation de listes chaînées pour stocker les prédécesseurs de chaque tâche.</li>
-                        <li>Organisation modulaire du code avec un fichier <code>.h</code> pour les structures et
-                            prototypes.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <hr class="project-divider">
-
-        <!-- Results : texte gauche / image droite -->
-        <div class="project-section-block">
-            <div class="row align-items-center g-4">
-                <div class="col-md-5">
-                    <h3>Résultats</h3>
-                    <ul>
-                        <li>Génération automatique d'un fichier de résultats après l'exécution du programme.</li>
-                        <li>Affichage de la durée minimale totale du projet.</li>
-                        <li>Détail pour chaque tâche : date au plus tôt, date au plus tard et marge.</li>
-                        <li>Identification automatique des tâches critiques lorsque leur marge est nulle.</li>
-                    </ul>
-                </div>
-                <div class="col-md-7">
-                    <img src="images/Graphes/res.png" alt="Résultats du programme" class="project-img">
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-5 text-center" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-            <button class="btn btn-secondary" onclick="naviguerVers('projets')">&#8592; Retour aux Projets</button>
-            <a href="https://github.com/FerasMOURAD/Graphes-Ordonnancement" target="_blank" class="btn btn-secondary"
-                style="background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
-                <i class="fab fa-github"></i> Voir le code source sur GitHub
-            </a>
-        </div>
-    </section>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>
