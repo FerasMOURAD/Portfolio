@@ -907,13 +907,19 @@ function renderCaseStudy() {
     document.getElementById('cs-main-image').src = image;
     document.getElementById('cs-main-image').alt = title;
 
-    // Lien GitHub spécifique au projet
+    // Lien GitHub spécifique au projet (masqué pour certains projets sans dépôt dédié)
     const projectGithubUrls = {
         1: 'https://github.com/FerasMOURAD/Etude-Statistique-Accidents'
     };
+    const hiddenGithubProjectIds = new Set([2, 3, 4]);
     const ghBtn = document.getElementById('btn-cs-github');
     if (ghBtn) {
-        ghBtn.href = projectGithubUrls[currentProject.id_projet] || 'https://github.com/FerasMOURAD?tab=repositories';
+        if (hiddenGithubProjectIds.has(Number(currentProject.id_projet))) {
+            ghBtn.style.display = 'none';
+        } else {
+            ghBtn.style.display = '';
+            ghBtn.href = projectGithubUrls[currentProject.id_projet] || 'https://github.com/FerasMOURAD?tab=repositories';
+        }
     }
 
     // Badges Compétences dans le récap (si présent)
