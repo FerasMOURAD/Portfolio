@@ -249,11 +249,11 @@ const projectCaseStudies = {
                 </div>
                 <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Vue d'ensemble 2021-2025">
+                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.jpg" alt="Power BI Vue d'ensemble 2021-2025">
                         <span class="cs-figure-caption">Volet BI (Page 1) — Vue d'ensemble 2021–2025 : KPIs, saisonnalité, heure et matrice de létalité</span>
                     </div>
                     <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.png" alt="Power BI Conditions et Routes">
+                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.jpg" alt="Power BI Conditions et Routes">
                         <span class="cs-figure-caption">Volet BI (Page 3) — Luminosité, météo, réseau routier et typologie de collision</span>
                     </div>
                 </div>
@@ -437,11 +437,11 @@ const projectCaseStudies = {
                 </div>
                 <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Overview 2021-2025">
+                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.jpg" alt="Power BI Overview 2021-2025">
                         <span class="cs-figure-caption">BI Track (Page 1) — 2021–2025 Executive Overview: KPIs, monthly/hourly trends &amp; lethality matrix</span>
                     </div>
                     <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.png" alt="Power BI Conditions & Roads">
+                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.jpg" alt="Power BI Conditions & Roads">
                         <span class="cs-figure-caption">BI Track (Page 3) — Lighting, weather, road network &amp; collision lethality breakdown</span>
                     </div>
                 </div>
