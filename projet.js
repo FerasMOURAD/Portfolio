@@ -1390,8 +1390,48 @@ const projectCaseStudies = {
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initLanguage();
+    initLightbox();
     loadProjectDetails();
 });
+
+// Lightbox plein écran pour toutes les images d'études de cas
+function initLightbox() {
+    const lightbox = document.getElementById('cs-lightbox');
+    const lbImg = document.getElementById('cs-lightbox-img');
+    const lbCaption = document.getElementById('cs-lightbox-caption');
+    const lbClose = document.getElementById('cs-lightbox-close');
+    if (!lightbox || !lbImg || !lbClose) return;
+
+    const closeLightbox = () => {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    };
+
+    document.addEventListener('click', (e) => {
+        const img = e.target.closest('.cs-hero-image, .cs-figure-box img');
+        if (!img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        const box = img.closest('.cs-figure-box');
+        const cap = box ? box.querySelector('.cs-figure-caption') : document.getElementById('cs-hero-caption');
+        lbCaption.textContent = cap && !cap.hidden ? cap.textContent : (img.alt || '');
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    });
+
+    lbClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+    });
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+    });
+}
 
 // Thème Clair / Sombre
 function initTheme() {
@@ -1538,6 +1578,27 @@ function renderCaseStudy() {
     document.getElementById('cs-period').textContent = date;
     document.getElementById('cs-main-image').src = image;
     document.getElementById('cs-main-image').alt = title;
+
+    // Légende optionnelle sous l'image hero (Option A pour le projet 1)
+    const heroCaptions = {
+        1: {
+            fr: "Nombre moyen de victimes par accident et par département — France continentale 2024 (Moran I = 0,235, p = 1,7×10⁻⁴) • Cliquer sur n'importe quelle image pour agrandir",
+            en: "Mean casualties per crash by department — mainland France 2024 (Moran's I = 0.235, p = 1.7×10⁻⁴) • Click any image to zoom"
+        }
+    };
+    const heroCapEl = document.getElementById('cs-hero-caption');
+    if (heroCapEl) {
+        const capText = heroCaptions[Number(currentProject.id_projet)]
+            ? (isEn ? heroCaptions[Number(currentProject.id_projet)].en : heroCaptions[Number(currentProject.id_projet)].fr)
+            : '';
+        if (capText) {
+            heroCapEl.textContent = capText;
+            heroCapEl.hidden = false;
+        } else {
+            heroCapEl.textContent = '';
+            heroCapEl.hidden = true;
+        }
+    }
 
     // Lien GitHub spécifique au projet (masqué pour certains projets sans dépôt dédié)
     const projectGithubUrls = {
