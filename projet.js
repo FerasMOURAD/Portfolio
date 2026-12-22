@@ -1582,8 +1582,8 @@ function renderCaseStudy() {
     // Légende optionnelle sous l'image hero (Option A pour le projet 1)
     const heroCaptions = {
         1: {
-            fr: "Nombre moyen de victimes par accident et par département — France continentale 2024 (Moran I = 0,235, p = 1,7×10⁻⁴) • Cliquer sur n'importe quelle image pour agrandir",
-            en: "Mean casualties per crash by department — mainland France 2024 (Moran's I = 0.235, p = 1.7×10⁻⁴) • Click any image to zoom"
+            fr: "Nombre moyen de victimes par accident et par département — France continentale 2024 (Moran I = 0,235, p = 1,7×10⁻⁴)",
+            en: "Mean casualties per crash by department — mainland France 2024 (Moran's I = 0.235, p = 1.7×10⁻⁴)"
         }
     };
     const heroCapEl = document.getElementById('cs-hero-caption');
