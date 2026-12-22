@@ -751,6 +751,547 @@ const projectCaseStudies = {
                 }
             ]
         }
+    },
+
+    5: {
+        fr: {
+            lead: "Audit, modélisation polyglotte et migration ETL complète d'un réseau social de développeurs (LinkIt) depuis SQLite vers MongoDB et Neo4j (549 334 lignes), validée par 21 contrôles automatisés et un benchmark rigoureux de 14 requêtes face à SQLite brut et SQLite indexé.",
+            context: `
+                <p>Le réseau social <strong>LinkIt</strong> repose initialement sur une base unique SQLite (<code>linkit_source.db</code>, 55,9 Mo, 549 334 lignes réparties sur 8 tables métier). L'objectif de cette preuve de concept (BUT Sciences des Données – S5, Université de Lille) était d'évaluer objectivement — <strong>par la mesure et non par simple intuition</strong> — si une architecture polyglotte <strong>MongoDB + Neo4j</strong> justifie le passage du relationnel au NoSQL.</p>
+                <div class="cs-key-points">
+                    <div class="cs-point-card">
+                        <strong>📦 Volume &amp; Audit Initial</strong>
+                        <p>Développement validé sur une mini base (<strong>55 064</strong> lignes) puis déployé sur la base complète (<strong>549 334</strong> lignes) : <strong>0 index secondaire</strong> détecté sur les clés de jointure et 0 clé étrangère cassée.</p>
+                    </div>
+                    <div class="cs-point-card">
+                        <strong>✅ Rigueur de Validation</strong>
+                        <p><strong>21/21 contrôles automatisés OK</strong> (complétude, cohérence, intégrité) et <strong>28/28 tests de parité</strong> confirmant l'égalité exacte <code>SQL == NoSQL</code>.</p>
+                    </div>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Anomalie détectée (<code>01_audit_sqlite.py</code>)</th>
+                                <th>Volume</th>
+                                <th>Détail &amp; stratégie retenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong><code>posts.title</code> manquant</strong></td>
+                                <td class="cs-metric-val">3 547 (8,87 %)</td>
+                                <td>2 847 NULL + 700 <code>""</code> → balisé <code>anomalies.missing_title</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>comments.content</code> manquant</strong></td>
+                                <td class="cs-metric-val">3 626 (4,03 %)</td>
+                                <td>1 823 NULL + 1 803 <code>""</code> → balisé <code>is_empty: true</code> (exclu en Q8)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Profils incomplets (<code>city / bio / company</code>)</strong></td>
+                                <td class="cs-metric-val">814 / 378 / 300</td>
+                                <td>Valeurs NULL conservées (filtrées sur <code>city IS NOT NULL</code> en V1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Formats de dates hétérogènes</strong></td>
+                                <td class="cs-metric-val">3 formats TEXT</td>
+                                <td>Normalisés par <code>parse_dt()</code> en <code>ISODate</code> (300 107 dates)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Auto-likes &amp; chronologie incohérente</strong></td>
+                                <td class="cs-metric-val">11 / ~50 %</td>
+                                <td>Balisé <code>is_self_like</code> ; 49 948 likes et 44 897 comm. antérieurs au post conservés</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            architecture: `
+                <p>Le partitionnement repose sur une <strong>clé d'identification partagée</strong> (<code>_id</code> MongoDB = <code>id</code> Neo4j) afin d'exploiter chaque moteur là où il excelle tout en limitant la duplication :</p>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/linkit/linkit_architecture.svg" alt="Architecture polyglotte LinkIt SQLite vers MongoDB et Neo4j">
+                    <span class="cs-figure-caption">Architecture cible : SQLite (source) → Pipeline ETL Python → MongoDB (documents &amp; agrégations) + Neo4j (graphe social &amp; chemins multi-sauts)</span>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Table SQLite</th>
+                                <th>MongoDB (<code>linkit</code>)</th>
+                                <th>Neo4j (<code>linkit</code>)</th>
+                                <th>Justification d'architecture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong><code>users</code></strong></td>
+                                <td><code>users</code> (profil complet)</td>
+                                <td><code>:User {id, pseudo, city, created_at}</code></td>
+                                <td>Texte dans Mongo ; squelette minimal dans Neo4j (<code>city</code> sert pour V1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>posts</code> + <code>tags</code></strong></td>
+                                <td><code>posts</code> (+ <code>author</code>, <code>tags[]</code>, compteurs)</td>
+                                <td><code>:Post {id, likes_count, created_at}</code> + <code>[:WROTE]</code></td>
+                                <td>Tags bornés à 4/post imbriqués → supprime 2 jointures en Q6</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>comments</code></strong></td>
+                                <td><code>comments</code> (+ <code>is_empty</code>)</td>
+                                <td>—</td>
+                                <td>Collection dédiée (évite la limite 16 Mo en cas de post viral)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>likes</code></strong></td>
+                                <td><code>likes</code> (+ <code>is_self_like</code>)</td>
+                                <td><code>[:LIKED {created_at}]</code></td>
+                                <td>Agrégations mensuelles côté Mongo (Q7), chemin mixte côté Neo4j (V3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>follows</code></strong></td>
+                                <td>—</td>
+                                <td><code>[:FOLLOWS {created_at}]</code></td>
+                                <td>100 % graphe (Q1–Q5, Q10, V1, V3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>messages</code></strong></td>
+                                <td><code>messages</code> (60 000 docs)</td>
+                                <td>—</td>
+                                <td>Contenu texte hors requêtes réseau</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            methodology: `
+                <p>La chaîne ETL Python lit SQLite en lecture seule (<code>PRAGMA query_only = ON</code>), normalise les types et ingère les données de façon <strong>idempotente</strong> avec traçabilité complète (<code>run_id</code>, durées par entité et compteurs d'anomalies dans <code>logs/*.json</code> et la collection <code>migration_logs</code>) :</p>
+                <ul>
+                    <li><strong>MongoDB (<code>9,79 s</code> au total) :</strong> pré-chargement mémoire des tags et compteurs, conversion de <code>300 107</code> dates en <code>ISODate</code>, insertion par lots via <code>insert_many(..., ordered=False)</code> et création d'index ciblés dont l'index composite <code>(author.id, created_at)</code>.</li>
+                    <li><strong>Neo4j (<code>85,03 s</code> au total) :</strong> chargement par paquets de <code>5 000</code> lignes via <code>UNWIND</code>, contraintes <code>UNIQUE</code> sur <code>:User(id)</code> et <code>:Post(id)</code> et index <code>:User(city)</code>.</li>
+                    <li><strong>Protocole de benchmark impartial (<code>05_benchmark.py</code>) :</strong> chaque requête est mesurée sur <strong>3 configurations</strong> — SQLite brut, SQLite indexé (copie temporaire avec 8 index secondaires + <code>ANALYZE</code>) et NoSQL — afin de distinguer ce qu'un simple index SQL résout de ce qui profite réellement à un moteur graphe. Médiane de 5 exécutions après chauffe (3 pour Q3/V3).</li>
+                </ul>
+                <details class="cs-accordion">
+                    <summary class="cs-accordion-summary">Comparaison de syntaxe : Q3 (Plus court chemin ≤ 5 sauts) — SQL récursif vs Cypher</summary>
+                    <div class="cs-accordion-content">
+                        <pre class="cs-code-block"><span class="cs-code-comment">-- SQLite (CTE récursive : 163,15 ms brut / 138,32 ms indexé)</span>
+<span class="cs-code-keyword">WITH RECURSIVE</span> bfs(node, depth) <span class="cs-code-keyword">AS</span> (
+    <span class="cs-code-keyword">SELECT</span> :src, <span class="cs-code-number">0</span>
+    <span class="cs-code-keyword">UNION</span>
+    <span class="cs-code-keyword">SELECT</span> f.followee_id, bfs.depth + <span class="cs-code-number">1</span>
+    <span class="cs-code-keyword">FROM</span> bfs <span class="cs-code-keyword">JOIN</span> follows f <span class="cs-code-keyword">ON</span> f.follower_id = bfs.node
+    <span class="cs-code-keyword">WHERE</span> bfs.depth &lt; <span class="cs-code-number">5</span>
+)
+<span class="cs-code-keyword">SELECT</span> <span class="cs-code-func">MIN</span>(depth) <span class="cs-code-keyword">AS</span> longueur <span class="cs-code-keyword">FROM</span> bfs
+<span class="cs-code-keyword">WHERE</span> node = :dst <span class="cs-code-keyword">AND</span> depth &gt; <span class="cs-code-number">0</span>;
+
+<span class="cs-code-comment">// Neo4j Cypher (shortestPath natif : 5,08 ms — 449 dbHits)</span>
+<span class="cs-code-keyword">MATCH</span> p = <span class="cs-code-func">shortestPath</span>((a:User {id: $src})-[:FOLLOWS*<span class="cs-code-number">1..5</span>]-&gt;(b:User {id: $dst}))
+<span class="cs-code-keyword">RETURN</span> <span class="cs-code-func">length</span>(p) <span class="cs-code-keyword">AS</span> longueur, [n <span class="cs-code-keyword">IN</span> <span class="cs-code-func">nodes</span>(p) | n.pseudo] <span class="cs-code-keyword">AS</span> chemin;</pre>
+                        <p class="cs-accordion-note">Au-delà du gain de performance (<strong>×27,2</strong> face à SQLite indexé), la lisibilité de Cypher pour exprimer une traversée multi-sauts est nettement supérieure à une CTE récursive SQL.</p>
+                    </div>
+                </details>
+            `,
+            results: `
+                <p>L'ajout de la configuration <strong>SQLite indexé</strong> évite le biais classique des benchmarks étudiants et révèle une conclusion d'ingénierie nuancée :</p>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/linkit/linkit_benchmark.svg" alt="Facteur d'accélération NoSQL vs SQLite brut sur la base complète">
+                    <span class="cs-figure-caption">Facteur d'accélération NoSQL vs SQLite brut (549 334 lignes, échelle logarithmique). Les annotations précisent le ratio réel face à SQLite indexé.</span>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Requête</th>
+                                <th>Moteur</th>
+                                <th>SQL brut</th>
+                                <th>SQL indexé</th>
+                                <th>NoSQL</th>
+                                <th>vs brut</th>
+                                <th>vs indexé</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="highlight-row">
+                                <td><strong>V3</strong> • Chemin mixte (prof. 3)</td>
+                                <td>Neo4j</td>
+                                <td>908,25 ms</td>
+                                <td>1 105,29 ms</td>
+                                <td class="cs-metric-val">3,76 ms</td>
+                                <td><span class="cs-badge-gain">×241,6</span></td>
+                                <td><span class="cs-badge-gain">×294,0</span></td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Q3</strong> • Plus court chemin (≤ 5)</td>
+                                <td>Neo4j</td>
+                                <td>163,15 ms</td>
+                                <td>138,32 ms</td>
+                                <td class="cs-metric-val">5,08 ms</td>
+                                <td><span class="cs-badge-gain">×32,1</span></td>
+                                <td><span class="cs-badge-gain">×27,2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q5</strong> • Fil des comptes suivis</td>
+                                <td>Hybride</td>
+                                <td>328,90 ms</td>
+                                <td>0,17 ms</td>
+                                <td class="cs-metric-val">6,25 ms</td>
+                                <td><span class="cs-badge-gain">×52,6</span></td>
+                                <td><span class="cs-badge-warn">×0,03</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q10</strong> • Posts pop. amis d'amis</td>
+                                <td>Hybride</td>
+                                <td>124,60 ms</td>
+                                <td>15,76 ms</td>
+                                <td class="cs-metric-val">21,66 ms</td>
+                                <td><span class="cs-badge-gain">×5,75</span></td>
+                                <td><span class="cs-badge-neutral">×0,73</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q2</strong> • Classement influence</td>
+                                <td>Neo4j</td>
+                                <td>372,13 ms</td>
+                                <td>58,19 ms</td>
+                                <td class="cs-metric-val">149,89 ms</td>
+                                <td><span class="cs-badge-gain">×2,48</span></td>
+                                <td><span class="cs-badge-neutral">×0,39</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q4</strong> • Top 10 abonnés</td>
+                                <td>Neo4j</td>
+                                <td>222,64 ms</td>
+                                <td>303,17 ms</td>
+                                <td class="cs-metric-val">140,58 ms</td>
+                                <td><span class="cs-badge-gain">×1,58</span></td>
+                                <td><span class="cs-badge-gain">×2,16</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q8</strong> • Top 10 commentateurs</td>
+                                <td>MongoDB</td>
+                                <td>84,91 ms</td>
+                                <td>200,92 ms</td>
+                                <td class="cs-metric-val">113,78 ms</td>
+                                <td><span class="cs-badge-neutral">×0,75</span></td>
+                                <td><span class="cs-badge-gain">×1,77</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q9</strong> • Anomalies de contenu</td>
+                                <td>MongoDB</td>
+                                <td>44,24 ms</td>
+                                <td>48,22 ms</td>
+                                <td class="cs-metric-val">29,63 ms</td>
+                                <td><span class="cs-badge-gain">×1,49</span></td>
+                                <td><span class="cs-badge-gain">×1,63</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q1 / V1</strong> • Recos locales d=2</td>
+                                <td>Neo4j</td>
+                                <td>0,75 / 0,42 ms</td>
+                                <td>1,25 / 0,43 ms</td>
+                                <td class="cs-metric-val">12,07 / 5,79 ms</td>
+                                <td><span class="cs-badge-warn">×0,06 / ×0,07</span></td>
+                                <td><span class="cs-badge-warn">×0,10 / ×0,07</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>V2</strong> • Influence pondérée (hyb.)</td>
+                                <td>Hybride</td>
+                                <td>469,44 ms</td>
+                                <td>260,97 ms</td>
+                                <td class="cs-metric-val">1 424,09 ms</td>
+                                <td><span class="cs-badge-warn">×0,33</span></td>
+                                <td><span class="cs-badge-warn">×0,18</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><strong>Enseignements clés issus des plans d'exécution :</strong></p>
+                <ul>
+                    <li><strong>Où Neo4j écrase SQL :</strong> sur les traversées multi-sauts (<strong>Q3 : 449 dbHits</strong>, <strong>V3 : ×294 vs indexé</strong>). Quand le volume est multiplié par 10 (Mini → Full), SQLite passe de <code>68,3 → 908,3 ms</code> sur V3 alors que Neo4j reste constant (<code>4,57 → 3,76 ms</code>).</li>
+                    <li><strong>Ce qu'un simple index SQL suffit à régler :</strong> sur Q5, SQLite brut faisait un <code>SCAN p</code> (40 000 lignes) tandis que MongoDB ne lisait que <code>18 clés / 18 docs</code> — mais un index SQL composite fait chuter Q5 à <code>0,17 ms</code> (zéro latence driver).</li>
+                    <li><strong>Coût du polyglotte :</strong> les agrégations traversant les deux moteurs avec <code>$lookup</code> (V2 à <code>1 424 ms</code>) et la <strong>double écriture</strong> en production imposent de réserver Neo4j aux cas d'usage réseau multi-sauts. Exports livrés : <code>exports/mongo_linkit/</code> (9,2 Mo) et <code>exports/neo4j_linkit.dump</code> (74 Mo).</li>
+                </ul>
+            `,
+            evidences: [
+                {
+                    comp: "C3 • Architecture de Bases de Données & SQL Avancé",
+                    text: "Audit complet de schéma relationnel, modélisation polyglotte MongoDB/Neo4j argumentée (imbrication vs référencement, duplication minimale), ETL Python idempotent avec gestion des anomalies et analyse de plans d'exécution (EXPLAIN / PROFILE)."
+                },
+                {
+                    comp: "C4 • Communication Scientifique & Restitution Métier",
+                    text: "Protocole de benchmark impartial (brut vs indexé vs NoSQL), synthèse critique des compromis techniques (coût d'exploitation, double écriture) et restitution claire dans un rapport PDF de 6 pages illustré."
+                }
+            ]
+        },
+        en: {
+            lead: "End-to-end audit, polyglot schema design, and Python ETL migration of a developer social network (LinkIt) from SQLite to MongoDB and Neo4j (549,334 rows), verified by 21 automated validation checks and a 14-query benchmark against both raw and indexed SQLite.",
+            context: `
+                <p><strong>LinkIt</strong> originally ran on a single SQLite database (<code>linkit_source.db</code>, 55.9 MB, 549,334 rows across 8 business tables). The goal of this proof of concept (Data Science Bachelor – S5, University of Lille) was to measure objectively — <strong>through benchmarks rather than assumptions</strong> — whether migrating to a polyglot <strong>MongoDB + Neo4j</strong> architecture genuinely outperforms a relational engine.</p>
+                <div class="cs-key-points">
+                    <div class="cs-point-card">
+                        <strong>📦 Scale &amp; Source Audit</strong>
+                        <p>Developed on a mini database (<strong>55,064</strong> rows) then scaled 10× to the full dataset (<strong>549,334</strong> rows): <strong>0 secondary indexes</strong> on join keys and 0 broken foreign keys.</p>
+                    </div>
+                    <div class="cs-point-card">
+                        <strong>✅ Automated Verification</strong>
+                        <p><strong>21/21 automated checks passed</strong> (completeness, consistency, integrity) plus <strong>28/28 parity tests</strong> verifying exact <code>SQL == NoSQL</code> result equality.</p>
+                    </div>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Detected Anomaly (<code>01_audit_sqlite.py</code>)</th>
+                                <th>Count</th>
+                                <th>Details &amp; Handling Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Missing <code>posts.title</code></strong></td>
+                                <td class="cs-metric-val">3,547 (8.87%)</td>
+                                <td>2,847 NULL + 700 <code>""</code> → flagged as <code>anomalies.missing_title</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Missing <code>comments.content</code></strong></td>
+                                <td class="cs-metric-val">3,626 (4.03%)</td>
+                                <td>1,823 NULL + 1,803 <code>""</code> → flagged <code>is_empty: true</code> (excluded in Q8)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Incomplete Profiles (<code>city / bio / company</code>)</strong></td>
+                                <td class="cs-metric-val">814 / 378 / 300</td>
+                                <td>NULL values preserved (filtered via <code>city IS NOT NULL</code> in V1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mixed Date Formats</strong></td>
+                                <td class="cs-metric-val">3 TEXT formats</td>
+                                <td>Normalized via <code>parse_dt()</code> to native <code>ISODate</code> (300,107 dates)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Self-Likes &amp; Timestamp Drift</strong></td>
+                                <td class="cs-metric-val">11 / ~50%</td>
+                                <td>Flagged <code>is_self_like</code>; 49,948 likes &amp; 44,897 comments dated before post kept for parity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            architecture: `
+                <p>The target model links MongoDB collections and Neo4j graph nodes via a <strong>shared primary key</strong> (MongoDB <code>_id</code> = Neo4j <code>id</code>), placing each workload on the engine best suited to it while keeping duplication minimal:</p>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/linkit/linkit_architecture.svg" alt="LinkIt Polyglot Persistence Architecture SQLite to MongoDB and Neo4j">
+                    <span class="cs-figure-caption">Target Architecture: SQLite (source) → Python ETL → MongoDB (documents &amp; aggregations) + Neo4j (social graph &amp; multi-hop paths)</span>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>SQLite Table</th>
+                                <th>MongoDB (<code>linkit</code>)</th>
+                                <th>Neo4j (<code>linkit</code>)</th>
+                                <th>Design Rationale</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong><code>users</code></strong></td>
+                                <td><code>users</code> (full profile)</td>
+                                <td><code>:User {id, pseudo, city, created_at}</code></td>
+                                <td>Rich text in Mongo; lightweight skeleton in Neo4j (<code>city</code> powers V1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>posts</code> + <code>tags</code></strong></td>
+                                <td><code>posts</code> (+ <code>author</code>, <code>tags[]</code>, counters)</td>
+                                <td><code>:Post {id, likes_count, created_at}</code> + <code>[:WROTE]</code></td>
+                                <td>Tags capped at 4/post embedded → removes 2 joins in Q6</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>comments</code></strong></td>
+                                <td><code>comments</code> (+ <code>is_empty</code>)</td>
+                                <td>—</td>
+                                <td>Separate collection (protects 16 MB doc limit for viral posts)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>likes</code></strong></td>
+                                <td><code>likes</code> (+ <code>is_self_like</code>)</td>
+                                <td><code>[:LIKED {created_at}]</code></td>
+                                <td>Monthly rollups in Mongo (Q7), mixed-edge traversal in Neo4j (V3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>follows</code></strong></td>
+                                <td>—</td>
+                                <td><code>[:FOLLOWS {created_at}]</code></td>
+                                <td>100% graph workload (Q1–Q5, Q10, V1, V3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong><code>messages</code></strong></td>
+                                <td><code>messages</code> (60,000 docs)</td>
+                                <td>—</td>
+                                <td>Private text payloads outside graph traversals</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `,
+            methodology: `
+                <p>The Python ETL pipeline reads SQLite strictly read-only (<code>PRAGMA query_only = ON</code>), normalizes types, and performs <strong>idempotent</strong> loads with full auditability (<code>run_id</code>, per-entity timings, and anomaly counters logged to <code>logs/*.json</code> and MongoDB <code>migration_logs</code>):</p>
+                <ul>
+                    <li><strong>MongoDB (<code>9.79 s</code> total):</strong> in-memory pre-loading of tags and counters, <code>300,107</code> dates parsed to <code>ISODate</code>, bulk loading via <code>insert_many(..., ordered=False)</code>, and targeted indexes including composite <code>(author.id, created_at)</code>.</li>
+                    <li><strong>Neo4j (<code>85.03 s</code> total):</strong> batched <code>UNWIND</code> ingestion (5,000 rows per batch), <code>UNIQUE</code> constraints on <code>:User(id)</code> and <code>:Post(id)</code>, plus index on <code>:User(city)</code>.</li>
+                    <li><strong>Unbiased Benchmark Protocol (<code>05_benchmark.py</code>):</strong> every query is timed across <strong>3 setups</strong> — raw SQLite, indexed SQLite (temporary copy with 8 secondary indexes + <code>ANALYZE</code>), and NoSQL — isolating true graph advantages from missing SQL indexes. Median of 5 runs after warm-up (3 runs for Q3/V3).</li>
+                </ul>
+                <details class="cs-accordion">
+                    <summary class="cs-accordion-summary">Syntax Comparison: Q3 (Shortest Path ≤ 5 hops) — Recursive SQL vs Cypher</summary>
+                    <div class="cs-accordion-content">
+                        <pre class="cs-code-block"><span class="cs-code-comment">-- SQLite (recursive CTE: 163.15 ms raw / 138.32 ms indexed)</span>
+<span class="cs-code-keyword">WITH RECURSIVE</span> bfs(node, depth) <span class="cs-code-keyword">AS</span> (
+    <span class="cs-code-keyword">SELECT</span> :src, <span class="cs-code-number">0</span>
+    <span class="cs-code-keyword">UNION</span>
+    <span class="cs-code-keyword">SELECT</span> f.followee_id, bfs.depth + <span class="cs-code-number">1</span>
+    <span class="cs-code-keyword">FROM</span> bfs <span class="cs-code-keyword">JOIN</span> follows f <span class="cs-code-keyword">ON</span> f.follower_id = bfs.node
+    <span class="cs-code-keyword">WHERE</span> bfs.depth &lt; <span class="cs-code-number">5</span>
+)
+<span class="cs-code-keyword">SELECT</span> <span class="cs-code-func">MIN</span>(depth) <span class="cs-code-keyword">AS</span> longueur <span class="cs-code-keyword">FROM</span> bfs
+<span class="cs-code-keyword">WHERE</span> node = :dst <span class="cs-code-keyword">AND</span> depth &gt; <span class="cs-code-number">0</span>;
+
+<span class="cs-code-comment">// Neo4j Cypher (native shortestPath: 5.08 ms — 449 dbHits)</span>
+<span class="cs-code-keyword">MATCH</span> p = <span class="cs-code-func">shortestPath</span>((a:User {id: $src})-[:FOLLOWS*<span class="cs-code-number">1..5</span>]-&gt;(b:User {id: $dst}))
+<span class="cs-code-keyword">RETURN</span> <span class="cs-code-func">length</span>(p) <span class="cs-code-keyword">AS</span> longueur, [n <span class="cs-code-keyword">IN</span> <span class="cs-code-func">nodes</span>(p) | n.pseudo] <span class="cs-code-keyword">AS</span> chemin;</pre>
+                        <p class="cs-accordion-note">Beyond the raw speed advantage (<strong>×27.2</strong> faster than indexed SQLite), Cypher expresses multi-hop graph traversals far more cleanly than recursive SQL CTEs.</p>
+                    </div>
+                </details>
+            `,
+            results: `
+                <p>Including an <strong>indexed SQLite</strong> baseline eliminates the common pitfall of unfair NoSQL comparisons and produces a nuanced engineering verdict:</p>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/linkit/linkit_benchmark.svg" alt="NoSQL vs Raw SQLite Speedup Factor on Full Dataset">
+                    <span class="cs-figure-caption">Speedup factor: NoSQL vs raw SQLite (549,334 rows, log scale). Annotations highlight real speedup against indexed SQLite.</span>
+                </div>
+                <div class="cs-table-container">
+                    <table class="cs-benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Query</th>
+                                <th>Engine</th>
+                                <th>Raw SQL</th>
+                                <th>Indexed SQL</th>
+                                <th>NoSQL</th>
+                                <th>vs raw</th>
+                                <th>vs idx</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="highlight-row">
+                                <td><strong>V3</strong> • Mixed-edge path (depth 3)</td>
+                                <td>Neo4j</td>
+                                <td>908.25 ms</td>
+                                <td>1,105.29 ms</td>
+                                <td class="cs-metric-val">3.76 ms</td>
+                                <td><span class="cs-badge-gain">×241.6</span></td>
+                                <td><span class="cs-badge-gain">×294.0</span></td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Q3</strong> • Shortest path (≤ 5 hops)</td>
+                                <td>Neo4j</td>
+                                <td>163.15 ms</td>
+                                <td>138.32 ms</td>
+                                <td class="cs-metric-val">5.08 ms</td>
+                                <td><span class="cs-badge-gain">×32.1</span></td>
+                                <td><span class="cs-badge-gain">×27.2</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q5</strong> • Following feed</td>
+                                <td>Hybrid</td>
+                                <td>328.90 ms</td>
+                                <td>0.17 ms</td>
+                                <td class="cs-metric-val">6.25 ms</td>
+                                <td><span class="cs-badge-gain">×52.6</span></td>
+                                <td><span class="cs-badge-warn">×0.03</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q10</strong> • Popular 2-hop posts</td>
+                                <td>Hybrid</td>
+                                <td>124.60 ms</td>
+                                <td>15.76 ms</td>
+                                <td class="cs-metric-val">21.66 ms</td>
+                                <td><span class="cs-badge-gain">×5.75</span></td>
+                                <td><span class="cs-badge-neutral">×0.73</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q2</strong> • Influence ranking</td>
+                                <td>Neo4j</td>
+                                <td>372.13 ms</td>
+                                <td>58.19 ms</td>
+                                <td class="cs-metric-val">149.89 ms</td>
+                                <td><span class="cs-badge-gain">×2.48</span></td>
+                                <td><span class="cs-badge-neutral">×0.39</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q4</strong> • Top 10 followers</td>
+                                <td>Neo4j</td>
+                                <td>222.64 ms</td>
+                                <td>303.17 ms</td>
+                                <td class="cs-metric-val">140.58 ms</td>
+                                <td><span class="cs-badge-gain">×1.58</span></td>
+                                <td><span class="cs-badge-gain">×2.16</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q8</strong> • Top 10 commenters</td>
+                                <td>MongoDB</td>
+                                <td>84.91 ms</td>
+                                <td>200.92 ms</td>
+                                <td class="cs-metric-val">113.78 ms</td>
+                                <td><span class="cs-badge-neutral">×0.75</span></td>
+                                <td><span class="cs-badge-gain">×1.77</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q9</strong> • Content anomalies</td>
+                                <td>MongoDB</td>
+                                <td>44.24 ms</td>
+                                <td>48.22 ms</td>
+                                <td class="cs-metric-val">29.63 ms</td>
+                                <td><span class="cs-badge-gain">×1.49</span></td>
+                                <td><span class="cs-badge-gain">×1.63</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Q1 / V1</strong> • Local 2-hop recs</td>
+                                <td>Neo4j</td>
+                                <td>0.75 / 0.42 ms</td>
+                                <td>1.25 / 0.43 ms</td>
+                                <td class="cs-metric-val">12.07 / 5.79 ms</td>
+                                <td><span class="cs-badge-warn">×0.06 / ×0.07</span></td>
+                                <td><span class="cs-badge-warn">×0.10 / ×0.07</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>V2</strong> • Weighted influence (hybrid)</td>
+                                <td>Hybrid</td>
+                                <td>469.44 ms</td>
+                                <td>260.97 ms</td>
+                                <td class="cs-metric-val">1,424.09 ms</td>
+                                <td><span class="cs-badge-warn">×0.33</span></td>
+                                <td><span class="cs-badge-warn">×0.18</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><strong>Key Execution-Plan Takeaways:</strong></p>
+                <ul>
+                    <li><strong>Where Neo4j dominates:</strong> multi-hop graph traversals (<strong>Q3: 449 dbHits</strong>, <strong>V3: ×294 vs indexed</strong>). Under 10× volume growth (Mini → Full), SQLite jumped from <code>68.3 → 908.3 ms</code> on V3 while Neo4j stayed flat (<code>4.57 → 3.76 ms</code>).</li>
+                    <li><strong>Where a single SQL index suffices:</strong> on Q5, raw SQLite triggered a full <code>SCAN p</code> (40,000 rows) vs <code>18 keys / 18 docs</code> in MongoDB — yet adding a composite SQL index dropped Q5 to <code>0.17 ms</code> (zero network/driver overhead).</li>
+                    <li><strong>Polyglot trade-offs:</strong> cross-engine aggregations using <code>$lookup</code> (V2 at <code>1,424 ms</code>) and production <strong>dual-write</strong> sync mean Neo4j should be reserved for multi-hop graph features. Exported datasets: <code>exports/mongo_linkit/</code> (9.2 MB) &amp; <code>exports/neo4j_linkit.dump</code> (74 MB).</li>
+                </ul>
+            `,
+            evidences: [
+                {
+                    comp: "C3 • Relational Database Architecture & Advanced SQL",
+                    text: "Full relational audit, justified polyglot MongoDB/Neo4j design (embedding vs referencing, minimal duplication), idempotent Python ETL with anomaly flagging, and execution plan analysis (EXPLAIN / PROFILE)."
+                },
+                {
+                    comp: "C4 • Quantitative Communication & Stakeholder Alignment",
+                    text: "Unbiased benchmark methodology (raw vs indexed vs NoSQL), candid trade-off analysis (operational cost, dual writes), and structured 6-page PDF technical report."
+                }
+            ]
+        }
     }
 };
 
@@ -911,7 +1452,7 @@ function renderCaseStudy() {
     const projectGithubUrls = {
         1: 'https://github.com/FerasMOURAD/Etude-Statistique-Accidents'
     };
-    const hiddenGithubProjectIds = new Set([2, 3, 4]);
+    const hiddenGithubProjectIds = new Set([2, 3, 4, 5]);
     const ghBtn = document.getElementById('btn-cs-github');
     if (ghBtn) {
         if (hiddenGithubProjectIds.has(Number(currentProject.id_projet))) {

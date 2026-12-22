@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436">
+  <rect width="880" height="436" rx="12" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Speedup Factor: NoSQL vs Raw SQLite (Full Dataset — 549,334 rows, log scale)</text>
+  <text x="440" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Values &gt; 1× mean NoSQL is faster than unindexed SQLite • Median of 5 runs after warm-up (3 runs for Q3/V3)</text>
+
+  <!-- Gridlines (log10 range: -1.5 to 2.6, x from 175 to 795) -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="251" y1="62" x2="251" y2="394"/>
+    <line x1="553" y1="62" x2="553" y2="394"/>
+    <line x1="704" y1="62" x2="704" y2="394"/>
+  </g>
+  <!-- 1x baseline -->
+  <line x1="402" y1="58" x2="402" y2="396" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- Axis tick labels -->
+  <g font-family="ui-monospace, monospace" font-size="10.5" fill="#475569" text-anchor="middle">
+    <text x="251" y="410">0.1×</text>
+    <text x="402" y="410" font-weight="700" fill="#0f172a">1× (parity)</text>
+    <text x="553" y="410">10×</text>
+    <text x="704" y="410">100×</text>
+  </g>
+
+  <!-- Rows (y step = 23, start y = 66, bar height = 15) -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#1e293b" text-anchor="end">
+    <text x="166" y="77">Q1 (Neo4j)</text>
+    <text x="166" y="100">Q2 (Neo4j)</text>
+    <text x="166" y="123">Q3 (Neo4j)</text>
+    <text x="166" y="146">Q4 (Neo4j)</text>
+    <text x="166" y="169">Q5 (Hybrid)</text>
+    <text x="166" y="192">Q6 (MongoDB)</text>
+    <text x="166" y="215">Q7 (MongoDB)</text>
+    <text x="166" y="238">Q8 (MongoDB)</text>
+    <text x="166" y="261">Q9 (MongoDB)</text>
+    <text x="166" y="284">Q10 (Hybrid)</text>
+    <text x="166" y="307">V1 (Neo4j)</text>
+    <text x="166" y="330">V2 (Hybrid)</text>
+    <text x="166" y="353">V3 (Neo4j)</text>
+    <text x="166" y="376">V4 (MongoDB)</text>
+  </g>
+
+  <!-- Horizontal bars (green > 1x, red < 1x) -->
+  <g>
+    <!-- Q1: 0.06x -->
+    <rect x="217" y="66" width="185" height="15" rx="3" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="212" y="77" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.06</text>
+
+    <!-- Q2: 2.48x -->
+    <rect x="402" y="89" width="59" height="15" rx="3" fill="#16a34a" fill-opacity="0.88"/>
+    <text x="466" y="100" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×2.48</text>
+
+    <!-- Q3: 32.08x -->
+    <rect x="402" y="112" width="228" height="15" rx="3" fill="#16a34a" fill-opacity="0.92"/>
+    <text x="635" y="123" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×32.08 (×27.2 vs idx)</text>
+
+    <!-- Q4: 1.58x -->
+    <rect x="402" y="135" width="30" height="15" rx="3" fill="#16a34a" fill-opacity="0.85"/>
+    <text x="437" y="146" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×1.58</text>
+
+    <!-- Q5: 52.64x -->
+    <rect x="402" y="158" width="260" height="15" rx="3" fill="#16a34a" fill-opacity="0.92"/>
+    <text x="667" y="169" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×52.64 (×0.03 vs idx)</text>
+
+    <!-- Q6: 0.94x -->
+    <rect x="398" y="181" width="4" height="15" rx="2" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="393" y="192" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.94</text>
+
+    <!-- Q7: 0.84x -->
+    <rect x="390" y="204" width="12" height="15" rx="2" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="385" y="215" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.84</text>
+
+    <!-- Q8: 0.75x -->
+    <rect x="383" y="227" width="19" height="15" rx="2" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="378" y="238" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.75</text>
+
+    <!-- Q9: 1.49x -->
+    <rect x="402" y="250" width="26" height="15" rx="3" fill="#16a34a" fill-opacity="0.85"/>
+    <text x="433" y="261" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×1.49</text>
+
+    <!-- Q10: 5.75x -->
+    <rect x="402" y="273" width="115" height="15" rx="3" fill="#16a34a" fill-opacity="0.9"/>
+    <text x="522" y="284" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×5.75</text>
+
+    <!-- V1: 0.07x -->
+    <rect x="227" y="296" width="175" height="15" rx="3" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="222" y="307" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.07</text>
+
+    <!-- V2: 0.33x -->
+    <rect x="329" y="319" width="73" height="15" rx="3" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="324" y="330" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">×0.33</text>
+
+    <!-- V3: 241.56x -->
+    <rect x="402" y="342" width="360" height="15" rx="3" fill="#059669"/>
+    <text x="756" y="353" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#ffffff">×241.56 (×294 vs idx)</text>
+
+    <!-- V4: 1.61x -->
+    <rect x="402" y="365" width="31" height="15" rx="3" fill="#16a34a" fill-opacity="0.85"/>
+    <text x="438" y="376" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#15803d">×1.61</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(270, 418)" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">
+    <rect x="0" y="-8" width="12" height="10" rx="2" fill="#16a34a"/>
+    <text x="17" y="1">NoSQL faster (&gt; 1×)</text>
+    <rect x="165" y="-8" width="12" height="10" rx="2" fill="#dc2626" fill-opacity="0.82"/>
+    <text x="182" y="1">SQLite faster (&lt; 1×)</text>
+  </g>
+</svg>

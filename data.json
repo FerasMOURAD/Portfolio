@@ -66,6 +66,12 @@
           "nom_projet": "Relational Database Architecture & SQL Querying",
           "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
           "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization"
+        },
+        {
+          "id_projet": 5,
+          "nom_projet": "Migration NoSQL Polyglotte — LinkIt (SQLite → MongoDB & Neo4j)",
+          "Description": "Audit, modélisation polyglotte et migration ETL complète de 549 334 lignes depuis SQLite vers MongoDB et Neo4j (clé partagée). Validation automatisée (21/21 contrôles OK) et benchmark rigoureux de 14 requêtes face à SQLite brut et SQLite indexé (jusqu'à ×294 sur les plus courts chemins multi-sauts).",
+          "Outils_utilises": "MongoDB, Neo4j, Cypher, Python, SQLite, ETL, Benchmarking"
         }
       ]
     },
@@ -94,6 +100,12 @@
           "nom_projet": "Business Intelligence & Tableaux de Bord Power BI",
           "Description": "Conception de tableaux de bord décisionnels interactifs sous Power BI : automatisation ETL Power Query (M), mesures DAX avancées, matrices hiérarchiques à mise en forme conditionnelle, treemaps et segments dynamiques multi-critères.",
           "Outils_utilises": "Power BI, DAX, Power Query (M), Conditional Matrix, Treemap, ETL"
+        },
+        {
+          "id_projet": 5,
+          "nom_projet": "Migration NoSQL Polyglotte — LinkIt (SQLite → MongoDB & Neo4j)",
+          "Description": "Audit, modélisation polyglotte et migration ETL complète de 549 334 lignes depuis SQLite vers MongoDB et Neo4j (clé partagée). Validation automatisée (21/21 contrôles OK) et benchmark rigoureux de 14 requêtes face à SQLite brut et SQLite indexé (jusqu'à ×294 sur les plus courts chemins multi-sauts).",
+          "Outils_utilises": "MongoDB, Neo4j, Cypher, Python, SQLite, ETL, Benchmarking"
         }
       ]
     }
@@ -128,6 +140,34 @@
       ]
     },
     {
+      "id_projet": 5,
+      "nom_projet": "Migration NoSQL Polyglotte — LinkIt (SQLite → MongoDB & Neo4j)",
+      "Date": "Décembre 2026",
+      "Duree": "Projet Académique • BUT SD S5",
+      "Description": "Audit, modélisation polyglotte et migration ETL complète de 549 334 lignes depuis SQLite vers MongoDB et Neo4j (clé partagée). Validation automatisée (21/21 contrôles OK) et benchmark rigoureux de 14 requêtes face à SQLite brut et SQLite indexé (jusqu'à ×294 sur les plus courts chemins multi-sauts).",
+      "Outils_utilises": "MongoDB, Neo4j, Cypher, Python, SQLite, ETL, Benchmarking",
+      "Images_projet": "assets/projects/linkit/linkit_thumb.svg",
+      "id_profil": 1,
+      "ordre": 2,
+      "nom_projet_en": "Polyglot NoSQL Migration — LinkIt (SQLite → MongoDB & Neo4j)",
+      "description_en": "End-to-end audit, polyglot schema design, and Python ETL migration of 549,334 rows from SQLite into MongoDB and Neo4j (shared key). Automated integrity validation (21/21 checks passed) and benchmark across 14 queries against raw and indexed SQLite (up to ×294 speedup on multi-hop shortest paths).",
+      "duree_en": "Academic Project • Data Science S5",
+      "competences": [
+        {
+          "id_competence": 3,
+          "nom_competence": "Architecture de Bases de Données & SQL Avancé (PostgreSQL, Modélisation relationnelle, Requêtes analytiques)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2026"
+        },
+        {
+          "id_competence": 4,
+          "nom_competence": "Communication Scientifique & Pédagogie Quantitative (Anglais C1, Français C1, Restitution Métier)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2024-2027"
+        }
+      ]
+    },
+    {
       "id_projet": 2,
       "nom_projet": "Predictive Modeling & Credit Scoring Financier",
       "Date": "2026–2027",
@@ -136,7 +176,7 @@
       "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset",
       "Images_projet": "assets/projects/credit-scoring/coming_soon.svg",
       "id_profil": 1,
-      "ordre": 2,
+      "ordre": 3,
       "nom_projet_en": "Predictive Modeling & Credit Scoring",
       "description_en": "Personal project currently in active development: building an exploratory analytics and credit default scoring pipeline (LendingClub dataset) using Support Vector Machines (SVM), cross-validation, and ROC-AUC evaluation. Code and benchmarks coming soon.",
       "duree_en": "In Progress • Coming Soon",
@@ -164,7 +204,7 @@
       "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization",
       "Images_projet": "assets/projects/sql/mcd.png",
       "id_profil": 1,
-      "ordre": 3,
+      "ordre": 4,
       "nom_projet_en": "Relational Database Architecture & SQL Querying",
       "description_en": "Designed conceptual and logical data schemas with strict foreign key constraints and normalization standards across 10+ tables. Developed complex analytical SQL queries (multi-table joins, subqueries, window functions, and views) to enforce data integrity. Optimized query performance and implemented automated data validation checks to prevent transactional inconsistencies.",
       "duree_en": "Academic Project",
@@ -192,7 +232,7 @@
       "Outils_utilises": "Power BI, DAX, Power Query (M), Conditional Matrix, Treemap, ETL",
       "Images_projet": "assets/projects/powerbi/dashboard_overview.jpg",
       "id_profil": 1,
-      "ordre": 4,
+      "ordre": 5,
       "nom_projet_en": "Business Intelligence & Interactive Power BI Dashboards",
       "description_en": "Designed interactive executive dashboards in Power BI featuring automated Power Query (M) ETL workflows, DAX KPI modeling, hierarchical matrices with conditional formatting, treemaps, and multi-criteria dynamic slicers.",
       "duree_en": "Personal Project",
