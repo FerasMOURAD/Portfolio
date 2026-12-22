@@ -10,7 +10,7 @@ let staticDataCache = null;
 
 async function getStaticData() {
     if (staticDataCache) return staticDataCache;
-    const res = await fetch('data.json');
+    const res = await fetch('data.json?v=20261222', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     staticDataCache = await res.json();
     return staticDataCache;
@@ -175,6 +175,12 @@ const englishOverrides = {
             nom_projet: "Business Intelligence & Interactive Power BI Dashboards",
             duree: "Personal Project",
             description: "Designed interactive executive dashboards in Power BI featuring automated Power Query (M) ETL workflows, DAX KPI modeling, hierarchical matrices with conditional formatting, treemaps, and multi-criteria dynamic slicers."
+        },
+        5: {
+            nom_projet: "Polyglot NoSQL Migration — LinkIt (SQLite → MongoDB & Neo4j)",
+            duree: "Academic Project • Data Science S5",
+            date: "December 2026",
+            description: "End-to-end audit, polyglot schema design, and Python ETL migration of 549,334 rows from SQLite into MongoDB and Neo4j (shared key). Automated integrity validation (21/21 checks passed) and benchmark across 14 queries against raw and indexed SQLite (up to ×294 speedup on multi-hop shortest paths)."
         }
     },
 
@@ -532,6 +538,7 @@ function renderProjects(projects) {
             ? p.competences.map(c => (shortCompMap[currentLang] && shortCompMap[currentLang][c.id_competence]) || c.nom_competence).join(', ')
             : '';
 
+        const date = isEn ? (p.date_en || ov.date || p.quand || p.Date || '2026') : (p.quand || p.Date || '2026');
         return `
             <article class="project-card" onclick="window.location.href='projet.html?id=${p.id_projet}'" id="project-card-${p.id_projet}">
                 <div class="project-img-wrapper">
@@ -539,7 +546,7 @@ function renderProjects(projects) {
                     <span class="project-duration-badge">${escapeHtml(duree)}</span>
                 </div>
                 <div class="project-body">
-                    <span class="project-date">${escapeHtml(p.quand || p.Date || '2026')}</span>
+                    <span class="project-date">${escapeHtml(date)}</span>
                     <h3 class="project-title">${escapeHtml(title)}</h3>
                     <p class="project-desc">${escapeHtml(truncate(desc, 105))}</p>
                     

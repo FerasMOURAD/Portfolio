@@ -18,7 +18,7 @@ async function fetchEndpoint(key) {
         } catch (_) {}
     }
     if (!staticDataCache) {
-        const res = await fetch('data.json');
+        const res = await fetch('data.json?v=20261222', { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         staticDataCache = await res.json();
     }
@@ -1434,7 +1434,9 @@ function renderCaseStudy() {
         : (currentProject.description || currentProject.Description || '');
 
     const tools = currentProject.Outils_utilises || currentProject.outils_utilises || '';
-    const date = currentProject.quand || currentProject.Date || '2026';
+    const date = isEn
+        ? (currentProject.date_en || currentProject.quand || currentProject.Date || '2026')
+        : (currentProject.quand || currentProject.Date || '2026');
     const image = currentProject.Images_projet || currentProject.images_projet || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';
 
     // Remplissage En-tête
@@ -1450,9 +1452,10 @@ function renderCaseStudy() {
 
     // Lien GitHub spécifique au projet (masqué pour certains projets sans dépôt dédié)
     const projectGithubUrls = {
-        1: 'https://github.com/FerasMOURAD/Etude-Statistique-Accidents'
+        1: 'https://github.com/FerasMOURAD/Etude-Statistique-Accidents',
+        5: 'https://github.com/FerasMOURAD/linkit-nosql-migration'
     };
-    const hiddenGithubProjectIds = new Set([2, 3, 4, 5]);
+    const hiddenGithubProjectIds = new Set([2, 3, 4]);
     const ghBtn = document.getElementById('btn-cs-github');
     if (ghBtn) {
         if (hiddenGithubProjectIds.has(Number(currentProject.id_projet))) {

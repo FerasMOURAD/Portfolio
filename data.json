@@ -35,13 +35,13 @@
       "projets_qui_illustrent": [
         {
           "id_projet": 1,
-          "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+          "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
           "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
           "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
         },
         {
           "id_projet": 2,
-          "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+          "nom_projet": "Modélisation Prédictive & Scoring de Crédit Financier",
           "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
           "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset"
         }
@@ -57,13 +57,13 @@
       "projets_qui_illustrent": [
         {
           "id_projet": 1,
-          "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+          "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
           "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
           "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
         },
         {
           "id_projet": 3,
-          "nom_projet": "Relational Database Architecture & SQL Querying",
+          "nom_projet": "Architecture de Base de Données Relationnelle & SQL",
           "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
           "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization"
         },
@@ -85,13 +85,13 @@
       "projets_qui_illustrent": [
         {
           "id_projet": 2,
-          "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+          "nom_projet": "Modélisation Prédictive & Scoring de Crédit Financier",
           "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
           "Outils_utilises": "R, tidyverse, SVM, Cross-Validation, ROC-AUC, Feature Engineering, LendingClub Dataset"
         },
         {
           "id_projet": 3,
-          "nom_projet": "Relational Database Architecture & SQL Querying",
+          "nom_projet": "Architecture de Base de Données Relationnelle & SQL",
           "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
           "Outils_utilises": "PostgreSQL, SQL, Window Functions, CTE, 3NF Modeling, Query Optimization"
         },
@@ -113,7 +113,7 @@
   "projets": [
     {
       "id_projet": 1,
-      "nom_projet": "Road Traffic Crash Modeling & Spatial Analytics",
+      "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
       "Date": "2026",
       "Duree": "Projet Académique / SAE Capstone",
       "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
@@ -143,6 +143,7 @@
       "id_projet": 5,
       "nom_projet": "Migration NoSQL Polyglotte — LinkIt (SQLite → MongoDB & Neo4j)",
       "Date": "Décembre 2026",
+      "date_en": "December 2026",
       "Duree": "Projet Académique • BUT SD S5",
       "Description": "Audit, modélisation polyglotte et migration ETL complète de 549 334 lignes depuis SQLite vers MongoDB et Neo4j (clé partagée). Validation automatisée (21/21 contrôles OK) et benchmark rigoureux de 14 requêtes face à SQLite brut et SQLite indexé (jusqu'à ×294 sur les plus courts chemins multi-sauts).",
       "Outils_utilises": "MongoDB, Neo4j, Cypher, Python, SQLite, ETL, Benchmarking",
@@ -169,7 +170,7 @@
     },
     {
       "id_projet": 2,
-      "nom_projet": "Predictive Modeling & Credit Scoring Financier",
+      "nom_projet": "Modélisation Prédictive & Scoring de Crédit Financier",
       "Date": "2026–2027",
       "Duree": "En cours • Bientôt disponible",
       "Description": "Projet personnel en cours de développement : pipeline d'analyse exploratoire et de scoring de risque crédit (LendingClub) avec Support Vector Machines (SVM), validation croisée et métriques ROC-AUC. Code et résultats complets bientôt publiés.",
@@ -197,7 +198,7 @@
     },
     {
       "id_projet": 3,
-      "nom_projet": "Relational Database Architecture & SQL Querying",
+      "nom_projet": "Architecture de Base de Données Relationnelle & SQL",
       "Date": "2026",
       "Duree": "Projet Académique",
       "Description": "Conception complète de schémas conceptuels (MCD) et logiques (MLD) normalisés respectant les contraintes strictes d'intégrité référentielle sur plus de 10 tables. Rédaction de requêtes SQL analytiques complexes (jointures multi-tables, sous-requêtes, fonctions de fenêtrage / Window Functions, CTE et vues matérialisées). Optimisation des temps de réponse et mise en place de vérifications automatiques pour prévenir toute incohérence transactionnelle.",
