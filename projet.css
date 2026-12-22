@@ -166,7 +166,7 @@
 .cs-figure-box img {
     max-width: 100%;
     height: auto;
-    max-height: 460px;
+    max-height: 620px;
     object-fit: contain;
     display: block;
     margin: 0 auto;
@@ -188,6 +188,11 @@
     margin: 1.75rem 0;
 }
 
+.cs-figures-grid.cs-figures-stack {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+}
+
 .cs-figures-grid .cs-figure-box {
     margin: 0;
 }
@@ -200,7 +205,7 @@
 
 /* Sections de Contenu */
 .case-study-layout {
-    max-width: 920px;
+    max-width: 1040px;
     margin: 0 auto;
 }
 
@@ -279,7 +284,7 @@
     padding: 1.25rem;
 }
 
-.cs-point-card strong {
+.cs-point-card > strong {
     display: block;
     color: var(--text-primary);
     font-size: 1rem;
@@ -534,6 +539,10 @@
     padding: 1.25rem;
     border-top: 1px solid var(--border-color);
     background: rgba(15, 23, 42, 0.4);
+}
+
+[data-theme="light"] .cs-accordion-content {
+    background: rgba(99, 102, 241, 0.04);
 }
 
 .cs-code-block {

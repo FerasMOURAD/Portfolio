@@ -125,15 +125,9 @@ const projectCaseStudies = {
                     <li><strong>Prolongement Classification (Python — <code>Classification_gravite.ipynb</code>) :</strong> reformulation opérationnelle en niveaux d'alerte (<code>1</code> vs <code>2+</code> victimes via <code>XGBClassifier</code>) et optimisation du seuil par validation croisée pour le dimensionnement des secours.</li>
                     <li><strong>Recette &amp; BI (SQL Server &amp; Power BI) :</strong> contrôles tripartites <code>STG / ODS / DWH</code> (<code>05_recette_tripartite_STG_ODS_DWH.sql</code> → <code>0</code> écart), mesures DAX dédiées, thème JSON sur mesure et référentiel géographique <code>REF_DEPARTEMENTS.csv</code> (107 départements &amp; DROM-COM).</li>
                 </ul>
-                <div class="cs-figures-grid">
-                    <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/carte_moran.png" alt="Autocorrélation spatiale I de Moran">
-                        <span class="cs-figure-caption">Volet R — Autocorrélation spatiale (I de Moran = 0,235) et gravité moyenne départementale</span>
-                    </div>
-                    <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/biv_col.png" alt="Analyse bivariée collision">
-                        <span class="cs-figure-caption">Volet R — Nombre moyen de victimes selon le type de collision</span>
-                    </div>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/accidents/carte_residus.png" alt="Carte du résidu moyen du modèle linéaire par département">
+                    <span class="cs-figure-caption">Volet R — Résidu moyen du modèle linéaire par département (Moran I = 0,014, p = 0,71 : plus d'autocorrélation spatiale détectable)</span>
                 </div>
                 <details class="cs-accordion">
                     <summary class="cs-accordion-summary">💻 Voir l'extrait de code R : Modélisation, Sélection AIC &amp; Erreurs robustes HC3</summary>
@@ -214,7 +208,7 @@ const projectCaseStudies = {
                     </table>
                 </div>
 
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/ml_comparaison.png" alt="Comparaison ML RMSE et MAE">
                         <span class="cs-figure-caption">Volet Python ML — Erreurs RMSE et MAE brutes sur le jeu de test (n = 15 146)</span>
@@ -231,7 +225,7 @@ const projectCaseStudies = {
                     <li><strong>Prolongement classification (<code>XGBClassifier</code>, <code>1</code> vs <code>2+</code> victimes) :</strong> <strong>ROC-AUC = 0,911</strong>, Accuracy = 85,4 % (seuil 0,50) ; au seuil optimisé CV <code>0,34</code> → <strong>Recall = 79,7 %</strong> (<code>F1 = 0,6771</code>).</li>
                 </ul>
 
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/diag_modele.png" alt="Diagnostic des résidus">
                         <span class="cs-figure-caption">Volet R — Diagnostics de régression et validation des résidus</span>
@@ -253,7 +247,7 @@ const projectCaseStudies = {
                         <p>La nuit éclairée divise la létalité par <strong>3,8</strong> (3,77 vs 14,41 tués / 100 acc.). En voiture, le taux de décès chute de <strong>20,79 %</strong> sans ceinture à <strong>1,68 %</strong> avec ceinture (biais de déclaration documenté).</p>
                     </div>
                 </div>
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Vue d'ensemble 2021-2025">
                         <span class="cs-figure-caption">Volet BI (Page 1) — Vue d'ensemble 2021–2025 : KPIs, saisonnalité, heure et matrice de létalité</span>
@@ -319,15 +313,9 @@ const projectCaseStudies = {
                     <li><strong>Operational Classification Extension (Python — <code>Classification_gravite.ipynb</code>):</strong> binary alert-level modeling (<code>1</code> vs <code>2+</code> victims using <code>XGBClassifier</code>) with CV-tuned decision threshold for emergency dispatch sizing.</li>
                     <li><strong>Reconciliation &amp; BI (SQL Server &amp; Power BI):</strong> tripartite <code>STG / ODS / DWH</code> audit (<code>05_recette_tripartite_STG_ODS_DWH.sql</code> → <code>0</code> variance), custom DAX measures, JSON theme, and <code>REF_DEPARTEMENTS.csv</code> mapping (107 departments &amp; overseas territories).</li>
                 </ul>
-                <div class="cs-figures-grid">
-                    <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/carte_moran.png" alt="Spatial Autocorrelation Moran's I">
-                        <span class="cs-figure-caption">R Track — Spatial Autocorrelation (Moran's I = 0.235) and departmental mean crash severity</span>
-                    </div>
-                    <div class="cs-figure-box">
-                        <img src="assets/projects/accidents/biv_col.png" alt="Bivariate collision analysis">
-                        <span class="cs-figure-caption">R Track — Mean casualty counts by collision configuration</span>
-                    </div>
+                <div class="cs-figure-box">
+                    <img src="assets/projects/accidents/carte_residus.png" alt="Departmental Mean Residual Map">
+                    <span class="cs-figure-caption">R Track — Linear model mean residual by department (Moran's I = 0.014, p = 0.71: spatial autocorrelation fully absorbed)</span>
                 </div>
                 <details class="cs-accordion">
                     <summary class="cs-accordion-summary">💻 View R Implementation Snippet: Model Selection (stepAIC) &amp; Robust HC3 Errors</summary>
@@ -408,7 +396,7 @@ const projectCaseStudies = {
                     </table>
                 </div>
 
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/ml_comparaison.png" alt="ML Benchmark RMSE and MAE">
                         <span class="cs-figure-caption">Python ML Track — Raw test RMSE and MAE across baselines, OLS, and ML models (n = 15,146)</span>
@@ -425,7 +413,7 @@ const projectCaseStudies = {
                     <li><strong>Classification extension (<code>XGBClassifier</code>, <code>1</code> vs <code>2+</code> victims):</strong> <strong>ROC-AUC = 0.911</strong>, Accuracy = 85.4% (threshold 0.50); CV-tuned threshold <code>0.34</code> → <strong>Recall = 79.7%</strong> (<code>F1 = 0.6771</code>).</li>
                 </ul>
 
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/diag_modele.png" alt="Model diagnostic plots">
                         <span class="cs-figure-caption">R Track — Statistical regression diagnostics &amp; residual assumptions testing</span>
@@ -447,7 +435,7 @@ const projectCaseStudies = {
                         <p>Street lighting cuts nighttime lethality by <strong>3.8×</strong> (3.77 vs 14.41 fatalities / 100 crashes). In cars, lethality drops from <strong>20.79%</strong> unbelted to <strong>1.68%</strong> belted (reporting bias documented).</p>
                     </div>
                 </div>
-                <div class="cs-figures-grid">
+                <div class="cs-figures-grid cs-figures-stack">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Overview 2021-2025">
                         <span class="cs-figure-caption">BI Track (Page 1) — 2021–2025 Executive Overview: KPIs, monthly/hourly trends &amp; lethality matrix</span>
