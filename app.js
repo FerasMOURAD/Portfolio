@@ -10,7 +10,7 @@ let staticDataCache = null;
 
 async function getStaticData() {
     if (staticDataCache) return staticDataCache;
-    const res = await fetch('data.json?v=20261222', { cache: 'no-cache' });
+    const res = await fetch('data.json?v=20261222c', { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     staticDataCache = await res.json();
     return staticDataCache;
@@ -157,9 +157,9 @@ const englishOverrides = {
 
     projects: {
         1: {
-            nom_projet: "Road Traffic Crash Modeling & Spatial Analytics",
+            nom_projet: "Road Traffic Crash Modeling, ML & BI Platform",
             duree: "Academic Capstone Project",
-            description: "Reverse-engineered relational database schemas and cleaned real national crash microdata (data.gouv.fr) across multi-table sources. Conducted spatial autocorrelation tests, multivariate linear regression, and geospatial mapping in R to identify crash hotspots. Trained and tuned supervised ML classifiers (Random Forest, XGBoost) in Python (scikit-learn) to predict injury severity levels."
+            description: "End-to-end capstone on French BAAC open data (data.gouv.fr) across 3 tracks: R statistical & spatial modeling (2024, stepAIC/HC3, Moran's I = 0.235), Python Machine Learning (Random Forest, XGBoost RMSE = 0.5792 / R² = 51.2%, classifier ROC-AUC = 0.911), and SQL Server / SSIS / Power BI warehouse (2021–2025, 276,137 crashes, 0 variance)."
         },
         2: {
             nom_projet: "Predictive Modeling & Credit Scoring",

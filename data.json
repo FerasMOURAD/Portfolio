@@ -18,6 +18,12 @@
       "nom_competence_en": "Business Intelligence & Executive Reporting (Power BI, DAX, ETL, KPI Dashboards)",
       "projets_qui_illustrent": [
         {
+          "id_projet": 1,
+          "nom_projet": "Accidents Routiers : Stats, ML & Plateforme BI",
+          "Description": "Projet de bout en bout sur les données nationales BAAC (data.gouv.fr) en 3 volets : statistique & spatialisation sous R (2024, stepAIC/HC3, Moran I = 0,235), Machine Learning sous Python (Random Forest, XGBoost RMSE = 0,5792 / R² = 51,2 %, classification ROC-AUC = 0,911), et entrepôt décisionnel SQL Server / SSIS / Power BI (2021–2025, 276 137 accidents, 0 écart).",
+          "Outils_utilises": "R, Python, XGBoost, SQL Server, SSIS, Power BI, DAX"
+        },
+        {
           "id_projet": 4,
           "nom_projet": "Business Intelligence & Tableaux de Bord Power BI",
           "Description": "Conception de tableaux de bord décisionnels interactifs sous Power BI : automatisation ETL Power Query (M), mesures DAX avancées, matrices hiérarchiques à mise en forme conditionnelle, treemaps et segments dynamiques multi-critères.",
@@ -35,9 +41,9 @@
       "projets_qui_illustrent": [
         {
           "id_projet": 1,
-          "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
-          "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
-          "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
+          "nom_projet": "Accidents Routiers : Stats, ML & Plateforme BI",
+          "Description": "Projet de bout en bout sur les données nationales BAAC (data.gouv.fr) en 3 volets : statistique & spatialisation sous R (2024, stepAIC/HC3, Moran I = 0,235), Machine Learning sous Python (Random Forest, XGBoost RMSE = 0,5792 / R² = 51,2 %, classification ROC-AUC = 0,911), et entrepôt décisionnel SQL Server / SSIS / Power BI (2021–2025, 276 137 accidents, 0 écart).",
+          "Outils_utilises": "R, Python, XGBoost, SQL Server, SSIS, Power BI, DAX"
         },
         {
           "id_projet": 2,
@@ -57,9 +63,9 @@
       "projets_qui_illustrent": [
         {
           "id_projet": 1,
-          "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
-          "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
-          "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr"
+          "nom_projet": "Accidents Routiers : Stats, ML & Plateforme BI",
+          "Description": "Projet de bout en bout sur les données nationales BAAC (data.gouv.fr) en 3 volets : statistique & spatialisation sous R (2024, stepAIC/HC3, Moran I = 0,235), Machine Learning sous Python (Random Forest, XGBoost RMSE = 0,5792 / R² = 51,2 %, classification ROC-AUC = 0,911), et entrepôt décisionnel SQL Server / SSIS / Power BI (2021–2025, 276 137 accidents, 0 écart).",
+          "Outils_utilises": "R, Python, XGBoost, SQL Server, SSIS, Power BI, DAX"
         },
         {
           "id_projet": 3,
@@ -113,18 +119,24 @@
   "projets": [
     {
       "id_projet": 1,
-      "nom_projet": "Modélisation des Accidents Routiers & Analyse Spatiale",
+      "nom_projet": "Accidents Routiers : Stats, ML & Plateforme BI",
       "Date": "2026",
       "Duree": "Projet Académique / SAE Capstone",
-      "Description": "Rétro-ingénierie et nettoyage de microdonnées nationales ouvertes (data.gouv.fr) réparties sur plusieurs tables relationnelles. Tests d'autocorrélation spatiale, régression linéaire multivariée et cartographie géospatiale sous R pour localiser les zones accidentogènes. Entraînement et optimisation d'algorithmes de Machine Learning supervisé (Random Forest, XGBoost) sous Python pour prédire les niveaux de gravité des blessures.",
-      "Outils_utilises": "Python, R, Scikit-learn, Random Forest, XGBoost, Spatial Analytics, data.gouv.fr",
+      "Description": "Projet de bout en bout sur les données nationales BAAC (data.gouv.fr) en 3 volets : statistique & spatialisation sous R (2024, stepAIC/HC3, Moran I = 0,235), Machine Learning sous Python (Random Forest, XGBoost RMSE = 0,5792 / R² = 51,2 %, classification ROC-AUC = 0,911), et entrepôt décisionnel SQL Server / SSIS / Power BI (2021–2025, 276 137 accidents, 0 écart).",
+      "Outils_utilises": "R, Python, XGBoost, SQL Server, SSIS, Power BI, DAX",
       "Images_projet": "assets/projects/accidents/carte_victimes.png",
       "id_profil": 1,
       "ordre": 1,
-      "nom_projet_en": "Road Traffic Crash Modeling & Spatial Analytics",
-      "description_en": "Reverse-engineered relational database schemas and cleaned real national crash microdata (data.gouv.fr) across multi-table sources. Conducted spatial autocorrelation tests, multivariate linear regression, and geospatial mapping in R to identify crash hotspots. Trained and tuned supervised ML classifiers (Random Forest, XGBoost) in Python (scikit-learn) to predict injury severity levels.",
+      "nom_projet_en": "Road Traffic Crash Modeling, ML & BI Platform",
+      "description_en": "End-to-end capstone on French BAAC open data (data.gouv.fr) across 3 tracks: R statistical & spatial modeling (2024, stepAIC/HC3, Moran's I = 0.235), Python Machine Learning (Random Forest, XGBoost RMSE = 0.5792 / R² = 51.2%, classifier ROC-AUC = 0.911), and SQL Server / SSIS / Power BI warehouse (2021–2025, 276,137 crashes, 0 variance).",
       "duree_en": "Academic Capstone Project",
       "competences": [
+        {
+          "id_competence": 1,
+          "nom_competence": "Business Intelligence & Reporting Décisionnel (Power BI, DAX, ETL, Tableaux de bord KPI)",
+          "obtenue_ou": "Université de Lille",
+          "quand": "2025-2027"
+        },
         {
           "id_competence": 2,
           "nom_competence": "Exploration de Données & Modélisation Prédictive (EDA, Machine Learning, Python, R, Feature Engineering)",

@@ -18,7 +18,7 @@ async function fetchEndpoint(key) {
         } catch (_) {}
     }
     if (!staticDataCache) {
-        const res = await fetch('data.json?v=20261222', { cache: 'no-cache' });
+        const res = await fetch('data.json?v=20261222c', { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         staticDataCache = await res.json();
     }
@@ -86,53 +86,57 @@ const uiTranslations = {
 const projectCaseStudies = {
     1: {
         fr: {
-            lead: "Modélisation spatiale avancée et prédiction supervisée multi-classes de la gravité des accidents de la route à partir des microdonnées ouvertes nationales (data.gouv.fr).",
+            lead: "Projet complet de bout en bout sur les accidents corporels en France (BAAC / ONISR) articulé en 3 volets : (1) statistique, économétrie & spatialisation sous R (2024), (2) Machine Learning prédictif & classification sous Python, et (3) plateforme décisionnelle SQL Server / SSIS / Power BI multi-années (2021–2025).",
             context: `
-                <p>La sécurité routière constitue un enjeu de santé publique majeur. L'objectif de cette étude menée dans le cadre des SAE du BUT Sciences des Données était d'exploiter les microdonnées ouvertes nationales (plus de 100 000 enregistrements annuels) afin d'identifier les facteurs déterminants de criticité et d'anticiper la gravité des dommages corporels.</p>
+                <p>La sécurité routière constitue un enjeu majeur de santé publique. Ce projet universitaire (BUT Sciences des Données, Université de Lille, réalisé en binôme avec Arsène Tognifode) exploite les bases officielles <strong>BAAC / ONISR</strong> (<code>data.gouv.fr</code>) enrichies des populations légales <strong>INSEE</strong> selon deux périmètres complémentaires : <strong>50 486 accidents</strong> en France métropolitaine continentale (2024, 94 départements) pour la modélisation statistique &amp; ML, et <strong>5 millésimes consolidés (2021–2025)</strong> pour la plateforme décisionnelle.</p>
                 <div class="cs-key-points">
                     <div class="cs-point-card">
-                        <strong>🎯 Objectif Décisionnel</strong>
-                        <p>Fournir aux gestionnaires de voirie une cartographie prédictive des zones critiques et un classifieur de risque en temps réel.</p>
+                        <strong>📊 Volet 1 — Statistique &amp; Spatial (R)</strong>
+                        <p>Tests non paramétriques, régression linéaire multiple (<code>stepAIC</code>, erreurs robustes HC3) et autocorrélation spatiale départementale (Moran <em>I</em>, Geary <em>C</em>).</p>
                     </div>
                     <div class="cs-point-card">
-                        <strong>📦 Source des Données</strong>
-                        <p>Bases annuelles ouvertes des accidents corporels (data.gouv.fr) réparties sur 4 tables relationnelles volumineuses.</p>
+                        <strong>🤖 Volet 2 — Data Mining &amp; ML (Python)</strong>
+                        <p>Comparaison stricte (<code>kNN</code>, Random Forest, XGBoost) sur le même split train/test que R (<code>35 340 / 15 146</code>), étude d'ablation et prolongement en classification d'alerte.</p>
+                    </div>
+                    <div class="cs-point-card">
+                        <strong>🏢 Volet 3 — Décisionnel, ETL &amp; BI</strong>
+                        <p>Chaîne complète SQL Server (<code>STAGING → ODS → DWH</code>), double ETL <strong>SSIS + Python API</strong> (276 137 accidents, 0 écart) et rapport interactif <strong>Power BI 5 pages</strong>.</p>
                     </div>
                 </div>
             `,
             architecture: `
-                <p>Le projet a nécessité une ingénierie de données poussée pour unifier quatre sources distinctes sous forme de schéma en étoile optimisé :</p>
+                <p>Les quatre sources brutes (<em>Caractéristiques, Lieux, Véhicules, Usagers</em>) ont fait l'objet d'une rétroconception complète (dictionnaire de données, MCD/MLD en 3NF avec <strong>28 tables de référence <code>REF_*</code></strong>) puis d'une modélisation en <strong>constellation de Kimball</strong> sous SQL Server :</p>
                 <ul>
-                    <li><strong>Table Caractéristiques :</strong> Conditions météorologiques, luminosité, type de collision, coordonnées géographiques précises (WGS84).</li>
-                    <li><strong>Table Lieux :</strong> Catégorie de route, régime de circulation, état de la surface et déclivité.</li>
-                    <li><strong>Table Véhicules :</strong> Type d'obstacle heurté, point de choc initial et catégorie de véhicule.</li>
-                    <li><strong>Table Usagers :</strong> Gravité corporelle (Indemne, Blessé léger, Blessé hospitalisé, Tué), port de la ceinture/casque et tranche d'âge.</li>
+                    <li><strong>Architecture 3 couches (SQL Server) :</strong> <code>BAAC_STAGING</code> (DSA brute typée <code>NVARCHAR</code>, idempotente par année) → <code>BAAC_ODS</code> (données nettoyées, typées et indexées) → <code>BAAC_DWH</code> (<strong>1 901 809 lignes</strong> réconciliées, <code>0</code> écart sur les 4 axes).</li>
+                    <li><strong>Constellation Kimball (7 dimensions + 2 faits) :</strong> <code>FAIT_ACCIDENT</code> (grain accident : <strong>276 137</strong> lignes), <code>FAIT_VICTIME</code> (grain usager : <strong>633 262</strong> lignes), membres sentinelles <code>tk_* = -1</code> pour absorber les délits de fuite / piétons sans <code>NULL</code>.</li>
+                    <li><strong>Table pont <code>BRIDGE_ACCIDENT_LIEU</code> (2023+) :</strong> résout les ~28,8 % d'accidents aux carrefours multi-voies via une pondération Kimball (<code>poids_lieu = 1 / nb_lieux</code>) et une règle déterministe de voie principale sur <code>FAIT_ACCIDENT</code> (aucun double-comptage dans Power BI).</li>
+                    <li><strong>Double ETL harmonisé :</strong> <strong>5 packages SSIS</strong> (<code>.dtsx</code> complets et incrémentaux) + pipeline <strong>Python automatisé</strong> (API v2 <code>data.gouv.fr</code>, reprise sur incident, chargement transactionnel ODS → DWH).</li>
                 </ul>
                 <div class="cs-figure-box">
                     <img src="assets/projects/accidents/modele_decisionnel.png" alt="Modèle Décisionnel Entrepôt de Données">
-                    <span class="cs-figure-caption">Schéma dimensionnel en étoile (Entrepôt de Données) modélisant faits d'accidents, faits de victimes et dimensions associées</span>
+                    <span class="cs-figure-caption">Modèle décisionnel en constellation (Kimball) : FAIT_ACCIDENT, FAIT_VICTIME et dimensions partagées (entrepôt BAAC 2021–2025)</span>
                 </div>
-                <p>Mise en place de scripts de dédoublonnage, d'imputation des valeurs aberrantes et d'harmonisation spatiale sous R et Python.</p>
             `,
             methodology: `
-                <p>Une double approche méthodologique a été mise en œuvre :</p>
+                <p>Une méthodologie unifiée garantit la comparabilité stricte entre R, Python et SQL Server :</p>
                 <ul>
-                    <li><strong>Analyse Spatiale & Géostatistique (R) :</strong> Calcul des indices d'autocorrélation spatiale (I de Moran) pour tester la non-aléatoirité géographique des accidents. Cartographie des densités par estimation par noyau (Kernel Density Estimation - KDE) sous Leaflet et sf.</li>
-                    <li><strong>Ingénierie des Variables (Feature Engineering) :</strong> Regroupement des modalités rares, encodage one-hot des conditions environnementales et traitement du déséquilibre de classes (SMOTE).</li>
-                    <li><strong>Modélisation Supervisée (Python / Scikit-learn) :</strong> Entraînement comparatif de plusieurs algorithmes (Régression Logistique pénalisée, Random Forest, XGBoost Classifier) avec validation croisée stratifiée à 5 plis.</li>
+                    <li><strong>Statistique &amp; Spatialisation (R — 2024) :</strong> préparation/imputations contextuelles sans suppression (<code>n = 50 486</code>), tests de Wilcoxon, Kruskal-Wallis, χ² / V de Cramer, régression linéaire multiple avec sélection <code>stepAIC</code>, erreurs robustes <strong>HC3</strong> et tests de Wald. Autocorrélation spatiale par contiguïté <em>queen</em> (<code>474</code> liens, 94 départements) : <strong>Moran I = 0,235</strong> (<em>p = 1,7×10⁻⁴</em>) et <strong>Geary C = 0,764</strong>, entièrement absorbés dans les résidus (<strong>I = 0,014</strong>, <em>p = 0,71</em>).</li>
+                    <li><strong>Data Mining &amp; Machine Learning (Python — <code>Data_mining.ipynb</code>) :</strong> encodage propre (<code>18</code> variables → <code>34</code> colonnes, <code>drop_first=True</code>), validation croisée à 5 plis sans fuite (<code>StandardScaler</code> uniquement sur les 3 variables continues pour <code>kNN</code>), réglage de <code>kNN</code> (<code>k=11</code>), <code>Random Forest</code> (<code>300</code> arbres, <code>d=10</code>, <code>mf=0,5</code>) et <code>XGBoost</code> (<code>200</code> arbres, <code>d=4</code>, <code>lr=0,10</code>). Importance par permutation regroupée (10 répétitions) et étude d'ablation.</li>
+                    <li><strong>Prolongement Classification (Python — <code>Classification_gravite.ipynb</code>) :</strong> reformulation opérationnelle en niveaux d'alerte (<code>1</code> vs <code>2+</code> victimes via <code>XGBClassifier</code>) et optimisation du seuil par validation croisée pour le dimensionnement des secours.</li>
+                    <li><strong>Recette &amp; BI (SQL Server &amp; Power BI) :</strong> contrôles tripartites <code>STG / ODS / DWH</code> (<code>05_recette_tripartite_STG_ODS_DWH.sql</code> → <code>0</code> écart), mesures DAX dédiées, thème JSON sur mesure et référentiel géographique <code>REF_DEPARTEMENTS.csv</code> (107 départements &amp; DROM-COM).</li>
                 </ul>
                 <div class="cs-figures-grid">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/carte_moran.png" alt="Autocorrélation spatiale I de Moran">
-                        <span class="cs-figure-caption">Autocorrélation spatiale (I de Moran) et sévérité moyenne départementale</span>
+                        <span class="cs-figure-caption">Volet R — Autocorrélation spatiale (I de Moran = 0,235) et gravité moyenne départementale</span>
                     </div>
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/biv_col.png" alt="Analyse bivariée collision">
-                        <span class="cs-figure-caption">Nombre moyen de victimes selon le type de collision</span>
+                        <span class="cs-figure-caption">Volet R — Nombre moyen de victimes selon le type de collision</span>
                     </div>
                 </div>
                 <details class="cs-accordion">
-                    <summary class="cs-accordion-summary">💻 Voir l'extrait de code R : Modélisation, Sélection AIC & Erreurs robustes HC3</summary>
+                    <summary class="cs-accordion-summary">💻 Voir l'extrait de code R : Modélisation, Sélection AIC &amp; Erreurs robustes HC3</summary>
                     <div class="cs-accordion-content">
                         <pre class="cs-code-block"><code><span class="cs-code-comment"># 1. Estimation du modèle linéaire complet et sélection pas-à-pas par AIC</span>
 <span class="cs-code-keyword">mod_complet</span> &lt;- <span class="cs-code-func">lm</span>(nb_victimes ~ . , <span class="cs-code-keyword">data</span> = train_set)
@@ -146,52 +150,65 @@ const projectCaseStudies = {
 <span class="cs-code-keyword">pred_test</span> &lt;- <span class="cs-code-func">predict</span>(mod_optimal, newdata = test_set)
 <span class="cs-code-keyword">rmse_test</span> &lt;- <span class="cs-code-func">sqrt</span>(<span class="cs-code-func">mean</span>((test_set$nb_victimes - pred_test)^<span class="cs-code-number">2</span>))
 <span class="cs-code-keyword">mae_test</span>  &lt;- <span class="cs-code-func">mean</span>(<span class="cs-code-func">abs</span>(test_set$nb_victimes - pred_test))</code></pre>
-                        <p class="cs-accordion-note"><strong>💡 Note économétrique :</strong> Face au rejet des hypothèses d'homoscédasticité (test de Breusch-Pagan, <em>BP = 12 958</em>), les erreurs standard robustes HC3 corrigent l'inférence sans biaiser les estimateurs des moindres carrés ordinaires (MCO).</p>
+                        <p class="cs-accordion-note"><strong>💡 Note économétrique :</strong> Face au rejet de l'homoscédasticité (Breusch-Pagan, <em>BP = 12 969</em>), les erreurs standard robustes HC3 corrigent l'inférence sans biaiser les estimateurs MCO. À nombre d'usagers et types de véhicules fixés, la saison n'a pas d'effet propre (test de Wald HC3 : <em>p = 0,73</em>).</p>
                     </div>
                 </details>
             `,
             results: `
-                <p>Le modèle linéaire multiple optimisé et l'algorithme supervisé XGBoost ont été rigoureusement évalués sur un échantillon test indépendant (<em>n = 15 146</em> accidents réels) :</p>
-                
+                <p><strong>1. Comparatif Régression (R &amp; Python ML) — Jeu de test commun (<em>n = 15 146</em> accidents) :</strong></p>
                 <div class="cs-table-container">
                     <table class="cs-benchmark-table">
                         <thead>
                             <tr>
                                 <th>Modèle / Configuration</th>
-                                <th>Stratégie & Remédiation</th>
+                                <th>RMSE CV (5 plis)</th>
                                 <th>RMSE (Test)</th>
                                 <th>MAE (Test)</th>
-                                <th>Performance relative</th>
+                                <th>R² (Test)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Baseline Naïve</strong></td>
-                                <td>Prédiction constante par la moyenne d'apprentissage</td>
-                                <td><span class="cs-metric-val">0.8293</span></td>
-                                <td><span class="cs-metric-val">0.5092</span></td>
+                                <td><strong>Moyenne seule (Baseline)</strong></td>
+                                <td>0,8595</td>
+                                <td><span class="cs-metric-val">0,8293</span></td>
+                                <td>0,5092</td>
                                 <td><span class="cs-badge-neutral">Référence</span></td>
                             </tr>
+                            <tr>
+                                <td><strong>Régression linéaire (<code>nb_usagers</code> seul)</strong></td>
+                                <td>0,6632</td>
+                                <td><span class="cs-metric-val">0,6504</span></td>
+                                <td>0,4115</td>
+                                <td>38,5 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>kNN (<code>k = 11</code>, var. continues std.)</strong></td>
+                                <td>0,6413</td>
+                                <td><span class="cs-metric-val">0,6203</span></td>
+                                <td>0,3034</td>
+                                <td>44,0 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Régression linéaire (18 variables R)</strong></td>
+                                <td>0,6212</td>
+                                <td><span class="cs-metric-val">0,6087</span></td>
+                                <td>0,3177</td>
+                                <td>46,1 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Random Forest (<code>n=300, d=10, mf=0,5</code>)</strong></td>
+                                <td>0,6194</td>
+                                <td><span class="cs-metric-val">0,5878</span></td>
+                                <td>0,2911</td>
+                                <td><span class="cs-badge-gain">49,8 %</span></td>
+                            </tr>
                             <tr class="highlight-row">
-                                <td><strong>Modèle Linéaire Optimal (R)</strong></td>
-                                <td>Sélection pas-à-pas (stepAIC) + Erreurs robustes HC3</td>
-                                <td><span class="cs-metric-val">0.6086</span></td>
-                                <td><span class="cs-metric-val">0.3175</span></td>
-                                <td><span class="cs-badge-gain">✓ -27.0 % d'erreur</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Transformation Racine (√Y)</strong></td>
-                                <td>Stabilisation de la variance résiduelle</td>
-                                <td><span class="cs-metric-val">0.6700</span></td>
-                                <td><span class="cs-metric-val">0.3221</span></td>
-                                <td><span class="cs-badge-neutral">-19.2 %</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Transformation Logarithme (ln Y)</strong></td>
-                                <td>Modèle log-linéaire (accentue les résidus extrêmes)</td>
-                                <td><span class="cs-metric-val">9.8700</span></td>
-                                <td><span class="cs-metric-val">0.4152</span></td>
-                                <td><span class="cs-badge-warn">Dégradé</span></td>
+                                <td><strong>XGBoost (<code>n=200, d=4, lr=0,10</code>)</strong></td>
+                                <td>0,6059</td>
+                                <td><span class="cs-metric-val">0,5792</span></td>
+                                <td>0,2913</td>
+                                <td><span class="cs-badge-gain">✓ 51,2 %</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -199,85 +216,123 @@ const projectCaseStudies = {
 
                 <div class="cs-figures-grid">
                     <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/ml_comparaison.png" alt="Comparaison ML RMSE et MAE">
+                        <span class="cs-figure-caption">Volet Python ML — Erreurs RMSE et MAE brutes sur le jeu de test (n = 15 146)</span>
+                    </div>
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/ml_importance_xgb.png" alt="Importance par permutation XGBoost">
+                        <span class="cs-figure-caption">Volet Python ML — Importance par permutation regroupée (XGBoost, Top 12)</span>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Ablation &amp; confirmation métier :</strong> retirer totalement <code>saison</code> et <code>atm_label</code> améliore même légèrement <code>XGBoost</code> (<strong>RMSE = 0,5742, R² = 52,1 %</strong>), confirmant les tests de Wald HC3 de la partie R.</li>
+                    <li><strong>Diagnostic stratifié des erreurs :</strong> les accidents à 1 usager (17,4 % du test) ont une erreur quasi nulle (<code>RMSE = 0,016</code>), tandis que les <strong>2,3 %</strong> d'accidents à 6 usagers ou plus (bus/cars) concentrent <strong>40,1 %</strong> de la SSE.</li>
+                    <li><strong>Prolongement classification (<code>XGBClassifier</code>, <code>1</code> vs <code>2+</code> victimes) :</strong> <strong>ROC-AUC = 0,911</strong>, Accuracy = 85,4 % (seuil 0,50) ; au seuil optimisé CV <code>0,34</code> → <strong>Recall = 79,7 %</strong> (<code>F1 = 0,6771</code>).</li>
+                </ul>
+
+                <div class="cs-figures-grid">
+                    <div class="cs-figure-box">
                         <img src="assets/projects/accidents/diag_modele.png" alt="Diagnostic des résidus">
-                        <span class="cs-figure-caption">Diagnostics d'ajustement statistique et validation des résidus</span>
+                        <span class="cs-figure-caption">Volet R — Diagnostics de régression et validation des résidus</span>
                     </div>
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/quanti_vma.png" alt="Régression VMA">
-                        <span class="cs-figure-caption">Relation Vitesse Maximale Autorisée (VMA) vs Nombre de victimes</span>
+                        <span class="cs-figure-caption">Volet R — Vitesse Maximale Autorisée (VMA) vs Nombre de victimes</span>
                     </div>
                 </div>
+
+                <p><strong>2. Restitution Décisionnelle Power BI (2021–2025 — 5 pages interactives, <code>BAAC_DWH</code>) :</strong></p>
                 <div class="cs-key-points">
                     <div class="cs-point-card">
-                        <strong>📊 Facteurs Principaux Identifiés</strong>
-                        <p>La vitesse limite autorisée, le défaut d'éclairage nocturne en hors-agglomération et les chocs latéraux constituent les variables de plus fort poids explicatif (SHAP values).</p>
+                        <strong>📈 Volumes Consolidés (0 écart)</strong>
+                        <p><strong>276 137</strong> accidents • <strong>633 262</strong> usagers • <strong>364 474</strong> victimes • <strong>17 114</strong> tués • <strong>96 351</strong> hospitalisés.</p>
                     </div>
                     <div class="cs-point-card">
-                        <strong>💻 Livrables Techniques</strong>
-                        <p>Rapports reproductibles en R Markdown / Quarto, pipeline d'entraînement Python modulaire et visualisations interactives.</p>
+                        <strong>🚨 Enseignements Clés BI</strong>
+                        <p>La nuit éclairée divise la létalité par <strong>3,8</strong> (3,77 vs 14,41 tués / 100 acc.). En voiture, le taux de décès chute de <strong>20,79 %</strong> sans ceinture à <strong>1,68 %</strong> avec ceinture (biais de déclaration documenté).</p>
+                    </div>
+                </div>
+                <div class="cs-figures-grid">
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Vue d'ensemble 2021-2025">
+                        <span class="cs-figure-caption">Volet BI (Page 1) — Vue d'ensemble 2021–2025 : KPIs, saisonnalité, heure et matrice de létalité</span>
+                    </div>
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.png" alt="Power BI Conditions et Routes">
+                        <span class="cs-figure-caption">Volet BI (Page 3) — Luminosité, météo, réseau routier et typologie de collision</span>
                     </div>
                 </div>
             `,
             evidences: [
                 {
+                    comp: "C1 • Business Intelligence & Reporting Décisionnel",
+                    text: "Entrepôt SQL Server en constellation (2021–2025, 1,9 M lignes), double ETL SSIS + Python API, table pont multi-voies (BRIDGE_ACCIDENT_LIEU), recette tripartite à 0 écart et tableau de bord Power BI interactif 5 pages (DAX)."
+                },
+                {
                     comp: "C2 • Exploration de Données & Modélisation Prédictive",
-                    text: "Mise en œuvre rigoureuse de la démarche d'apprentissage supervisé : préparation et nettoyage de données réelles massives, analyse exploratoire multivariée, sélection d'algorithmes (Random Forest, XGBoost), réglage d'hyperparamètres et évaluation par matrices de confusion et F1-score."
+                    text: "Analyse statistique et spatiale complète sous R (stepAIC, HC3, Moran I, Geary C), puis benchmark ML Python rigoureux (kNN, Random Forest, XGBoost), étude d'ablation, importance par permutation et classification ROC-AUC = 0,911."
                 },
                 {
                     comp: "C3 • Architecture de Bases de Données & SQL Avancé",
-                    text: "Rétro-ingénierie et rapprochement multi-tables de fichiers ouverts hétérogènes. Structuration de relations logiques cohérentes, intégrité référentielle et requêtes analytiques pour consolider la base d'apprentissage."
+                    text: "Rétroconception 3NF des fichiers BAAC (4 tables pivots + 28 REF_*), architecture 3 couches (STAGING / ODS / DWH), indexation des chargements incrémentaux et requêtes T-SQL d'audit qualité."
                 }
             ]
         },
         en: {
-            lead: "Advanced spatial modeling and multi-class supervised prediction of traffic accident severity levels using French national open microdata (data.gouv.fr).",
+            lead: "End-to-end capstone project on French road traffic accidents (BAAC / ONISR) across 3 integrated tracks: (1) statistical, econometric & spatial modeling in R (2024), (2) predictive Machine Learning & classification in Python, and (3) multi-year SQL Server / SSIS / Power BI platform (2021–2025).",
             context: `
-                <p>Road safety is a major public health and infrastructure priority. The purpose of this university project (BUT Data Science) was to leverage open national crash microdata (over 100,000 recorded accident events annually) to uncover primary risk drivers and accurately forecast injury severity levels.</p>
+                <p>Road safety is a critical public health priority. Conducted in partnership with Arsène Tognifode (BUT Data Science, University of Lille), this project leverages official <strong>BAAC / ONISR</strong> open data (<code>data.gouv.fr</code>) enriched with <strong>INSEE</strong> population figures across two scopes: <strong>50,486 continental crashes</strong> (2024, 94 departments) for statistical &amp; ML modeling, and <strong>5 consolidated years (2021–2025)</strong> for the Business Intelligence warehouse.</p>
                 <div class="cs-key-points">
                     <div class="cs-point-card">
-                        <strong>🎯 Decision-Support Objective</strong>
-                        <p>Provide infrastructure planners with predictive hotspot maps and a real-time casualty risk classification engine.</p>
+                        <strong>📊 Track 1 — Stats &amp; Spatial (R)</strong>
+                        <p>Non-parametric hypothesis tests, multivariate linear regression (<code>stepAIC</code>, HC3 robust SEs), and departmental spatial autocorrelation (Moran's <em>I</em>, Geary's <em>C</em>).</p>
                     </div>
                     <div class="cs-point-card">
-                        <strong>📦 Data Sources</strong>
-                        <p>Official open road accident datasets across 4 interconnected relational microdata tables from data.gouv.fr.</p>
+                        <strong>🤖 Track 2 — Data Mining &amp; ML (Python)</strong>
+                        <p>Fair comparison (<code>kNN</code>, Random Forest, XGBoost) on the exact same R train/test split (<code>35,340 / 15,146</code>), ablation study, and severity classification extension.</p>
+                    </div>
+                    <div class="cs-point-card">
+                        <strong>🏢 Track 3 — BI Warehouse &amp; ETL</strong>
+                        <p>3-layer SQL Server stack (<code>STAGING → ODS → DWH</code>), dual <strong>SSIS + Python API</strong> ETL (276,137 crashes, 0 discrepancy), and <strong>5-page Power BI</strong> reporting suite.</p>
                     </div>
                 </div>
             `,
             architecture: `
-                <p>The project required thorough data engineering to join and structure four distinct raw microdata sources into an optimized star schema:</p>
+                <p>The four raw sources (<em>Characteristics, Locations, Vehicles, Users</em>) were reverse-engineered into a 3NF schema (data dictionary, MCD/MLD with <strong>28 <code>REF_*</code> lookup tables</strong>) and rebuilt as a <strong>Kimball constellation warehouse</strong> in SQL Server:</p>
                 <ul>
-                    <li><strong>Characteristics Table:</strong> Weather conditions, lighting, collision topology, precise GPS coordinates (WGS84).</li>
-                    <li><strong>Locations Table:</strong> Road category, traffic regime, asphalt surface condition, slope gradient.</li>
-                    <li><strong>Vehicles Table:</strong> Type of obstacle collided with, primary impact point, vehicle category.</li>
-                    <li><strong>Users Table:</strong> Target severity label (Unhurt, Minor Injury, Hospitalized, Fatal), safety restraint use, age group.</li>
+                    <li><strong>3-Layer SQL Server Architecture:</strong> <code>BAAC_STAGING</code> (raw <code>NVARCHAR</code> DSA, idempotent per year) → <code>BAAC_ODS</code> (cleansed, typed, indexed) → <code>BAAC_DWH</code> (<strong>1,901,809 reconciled rows</strong>, <code>0</code> variance across all 4 axes).</li>
+                    <li><strong>Kimball Constellation (7 dimensions + 2 facts):</strong> <code>FAIT_ACCIDENT</code> (crash grain: <strong>276,137</strong> rows), <code>FAIT_VICTIME</code> (person grain: <strong>633,262</strong> rows), sentinel members <code>tk_* = -1</code> eliminating <code>NULL</code> FKs for hit-and-runs/pedestrians.</li>
+                    <li><strong><code>BRIDGE_ACCIDENT_LIEU</code> Bridge Table (2023+):</strong> handles ~28.8% multi-road intersection crashes with Kimball weighting (<code>poids_lieu = 1 / nb_lieux</code>) plus a deterministic primary-road rule on <code>FAIT_ACCIDENT</code> (strictly additive KPIs in Power BI).</li>
+                    <li><strong>Dual Harmonized ETL:</strong> <strong>5 SSIS packages</strong> (full &amp; incremental <code>.dtsx</code>) + automated <strong>Python pipeline</strong> (<code>data.gouv.fr</code> API v2, incident recovery, transactional ODS → DWH loader).</li>
                 </ul>
                 <div class="cs-figure-box">
                     <img src="assets/projects/accidents/modele_decisionnel.png" alt="Dimensional Data Warehouse Schema">
-                    <span class="cs-figure-caption">Dimensional Star Schema (Data Warehouse) modeling accident events, casualties, and analytical dimensions</span>
+                    <span class="cs-figure-caption">Kimball Constellation Schema: FAIT_ACCIDENT, FAIT_VICTIME, and shared dimensions (BAAC 2021–2025 warehouse)</span>
                 </div>
             `,
             methodology: `
-                <p>A rigorous dual-method pipeline was designed and executed:</p>
+                <p>A unified methodology ensured strict parity across R, Python, and SQL Server:</p>
                 <ul>
-                    <li><strong>Spatial Analytics & Geostatistics (R):</strong> Evaluated spatial autocorrelation via Moran's I index to prove spatial clustering. Computed Kernel Density Estimation (KDE) hazard maps using Leaflet and sf.</li>
-                    <li><strong>Feature Engineering:</strong> Categorical encoding, grouping rare vehicle types, and balancing severe casualty classes with SMOTE resamplers.</li>
-                    <li><strong>Supervised Machine Learning (Python / Scikit-learn):</strong> Benchmarked Penalized Logistic Regression, Random Forest, and XGBoost with stratified 5-fold cross-validation.</li>
+                    <li><strong>Statistical &amp; Spatial Analytics (R — 2024):</strong> contextual imputations with zero dropped crashes (<code>n = 50,486</code>), Wilcoxon, Kruskal-Wallis, χ² / Cramér's V tests, <code>stepAIC</code> OLS with <strong>HC3</strong> robust errors &amp; Wald tests. Queen-contiguity spatial autocorrelation (<code>474</code> links, 94 departments): <strong>Moran's I = 0.235</strong> (<em>p = 1.7×10⁻⁴</em>) and <strong>Geary's C = 0.764</strong>, completely absorbed in model residuals (<strong>I = 0.014</strong>, <em>p = 0.71</em>).</li>
+                    <li><strong>Data Mining &amp; ML (Python — <code>Data_mining.ipynb</code>):</strong> leak-free 5-fold CV (<code>18</code> features → <code>34</code> cols, <code>StandardScaler</code> only on continuous vars for <code>kNN</code>), tuned <code>kNN</code> (<code>k=11</code>), <code>Random Forest</code> (<code>300</code> trees, <code>d=10</code>, <code>mf=0.5</code>), and <code>XGBoost</code> (<code>200</code> trees, <code>d=4</code>, <code>lr=0.10</code>). Grouped permutation importance (10 repeats) and ablation study.</li>
+                    <li><strong>Operational Classification Extension (Python — <code>Classification_gravite.ipynb</code>):</strong> binary alert-level modeling (<code>1</code> vs <code>2+</code> victims using <code>XGBClassifier</code>) with CV-tuned decision threshold for emergency dispatch sizing.</li>
+                    <li><strong>Reconciliation &amp; BI (SQL Server &amp; Power BI):</strong> tripartite <code>STG / ODS / DWH</code> audit (<code>05_recette_tripartite_STG_ODS_DWH.sql</code> → <code>0</code> variance), custom DAX measures, JSON theme, and <code>REF_DEPARTEMENTS.csv</code> mapping (107 departments &amp; overseas territories).</li>
                 </ul>
                 <div class="cs-figures-grid">
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/carte_moran.png" alt="Spatial Autocorrelation Moran's I">
-                        <span class="cs-figure-caption">Spatial Autocorrelation (Moran's I) and departmental mean crash severity</span>
+                        <span class="cs-figure-caption">R Track — Spatial Autocorrelation (Moran's I = 0.235) and departmental mean crash severity</span>
                     </div>
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/biv_col.png" alt="Bivariate collision analysis">
-                        <span class="cs-figure-caption">Mean casualty counts by collision configuration</span>
+                        <span class="cs-figure-caption">R Track — Mean casualty counts by collision configuration</span>
                     </div>
                 </div>
                 <details class="cs-accordion">
-                    <summary class="cs-accordion-summary">💻 View R Implementation Snippet: Model Selection (stepAIC) & Robust HC3 Errors</summary>
+                    <summary class="cs-accordion-summary">💻 View R Implementation Snippet: Model Selection (stepAIC) &amp; Robust HC3 Errors</summary>
                     <div class="cs-accordion-content">
-                        <pre class="cs-code-block"><code><span class="cs-code-comment"># 1. Full linear model estimation & stepwise AIC variable selection</span>
+                        <pre class="cs-code-block"><code><span class="cs-code-comment"># 1. Full linear model estimation &amp; stepwise AIC variable selection</span>
 <span class="cs-code-keyword">mod_full</span> &lt;- <span class="cs-code-func">lm</span>(nb_victimes ~ . , <span class="cs-code-keyword">data</span> = train_set)
 <span class="cs-code-keyword">mod_optimal</span> &lt;- MASS::<span class="cs-code-func">stepAIC</span>(mod_full, direction = <span class="cs-code-string">"both"</span>, trace = <span class="cs-code-keyword">FALSE</span>)
 
@@ -289,52 +344,65 @@ const projectCaseStudies = {
 <span class="cs-code-keyword">pred_test</span> &lt;- <span class="cs-code-func">predict</span>(mod_optimal, newdata = test_set)
 <span class="cs-code-keyword">rmse_test</span> &lt;- <span class="cs-code-func">sqrt</span>(<span class="cs-code-func">mean</span>((test_set$nb_victimes - pred_test)^<span class="cs-code-number">2</span>))
 <span class="cs-code-keyword">mae_test</span>  &lt;- <span class="cs-code-func">mean</span>(<span class="cs-code-func">abs</span>(test_set$nb_victimes - pred_test))</code></pre>
-                        <p class="cs-accordion-note"><strong>💡 Econometric insight:</strong> Following homoskedasticity rejection (Breusch-Pagan test, <em>BP = 12,958</em>), HC3 robust standard errors appropriately adjust coefficient inference without biasing OLS point estimates.</p>
+                        <p class="cs-accordion-note"><strong>💡 Econometric insight:</strong> Following homoskedasticity rejection (Breusch-Pagan test, <em>BP = 12,969</em>), HC3 robust standard errors adjust inference without biasing OLS point estimates. Controlling for users involved and vehicle types, season shows no independent effect (HC3 Wald test: <em>p = 0.73</em>).</p>
                     </div>
                 </details>
             `,
             results: `
-                <p>The optimized econometric model and machine learning classifiers were rigorously benchmarked on an out-of-sample test partition (<em>n = 15,146</em> crash events):</p>
-                
+                <p><strong>1. Regression Benchmark (R &amp; Python ML) — Shared Test Set (<em>n = 15,146</em> crashes):</strong></p>
                 <div class="cs-table-container">
                     <table class="cs-benchmark-table">
                         <thead>
                             <tr>
                                 <th>Model / Configuration</th>
-                                <th>Methodology & Remediation</th>
-                                <th>RMSE (Test)</th>
-                                <th>MAE (Test)</th>
-                                <th>Relative Improvement</th>
+                                <th>CV RMSE (5-fold)</th>
+                                <th>Test RMSE</th>
+                                <th>Test MAE</th>
+                                <th>Test R²</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Naïve Baseline</strong></td>
-                                <td>Constant mean predictor from training set</td>
+                                <td><strong>Mean Baseline</strong></td>
+                                <td>0.8595</td>
                                 <td><span class="cs-metric-val">0.8293</span></td>
-                                <td><span class="cs-metric-val">0.5092</span></td>
+                                <td>0.5092</td>
                                 <td><span class="cs-badge-neutral">Baseline</span></td>
                             </tr>
+                            <tr>
+                                <td><strong>Linear Regression (<code>nb_usagers</code> only)</strong></td>
+                                <td>0.6632</td>
+                                <td><span class="cs-metric-val">0.6504</span></td>
+                                <td>0.4115</td>
+                                <td>38.5%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>kNN (<code>k = 11</code>, std. continuous)</strong></td>
+                                <td>0.6413</td>
+                                <td><span class="cs-metric-val">0.6203</span></td>
+                                <td>0.3034</td>
+                                <td>44.0%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linear Regression (18 R features)</strong></td>
+                                <td>0.6212</td>
+                                <td><span class="cs-metric-val">0.6087</span></td>
+                                <td>0.3177</td>
+                                <td>46.1%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Random Forest (<code>n=300, d=10, mf=0.5</code>)</strong></td>
+                                <td>0.6194</td>
+                                <td><span class="cs-metric-val">0.5878</span></td>
+                                <td>0.2911</td>
+                                <td><span class="cs-badge-gain">49.8%</span></td>
+                            </tr>
                             <tr class="highlight-row">
-                                <td><strong>Optimal Linear Model (R)</strong></td>
-                                <td>Stepwise AIC selection + HC3 robust errors</td>
-                                <td><span class="cs-metric-val">0.6086</span></td>
-                                <td><span class="cs-metric-val">0.3175</span></td>
-                                <td><span class="cs-badge-gain">✓ -27.0% error</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Square-Root Transform (√Y)</strong></td>
-                                <td>Residual variance stabilization attempt</td>
-                                <td><span class="cs-metric-val">0.6700</span></td>
-                                <td><span class="cs-metric-val">0.3221</span></td>
-                                <td><span class="cs-badge-neutral">-19.2%</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Log Transform (ln Y)</strong></td>
-                                <td>Log-linear specification (amplifies heavy tail)</td>
-                                <td><span class="cs-metric-val">9.8700</span></td>
-                                <td><span class="cs-metric-val">0.4152</span></td>
-                                <td><span class="cs-badge-warn">Degraded</span></td>
+                                <td><strong>XGBoost (<code>n=200, d=4, lr=0.10</code>)</strong></td>
+                                <td>0.6059</td>
+                                <td><span class="cs-metric-val">0.5792</span></td>
+                                <td>0.2913</td>
+                                <td><span class="cs-badge-gain">✓ 51.2%</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -342,33 +410,66 @@ const projectCaseStudies = {
 
                 <div class="cs-figures-grid">
                     <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/ml_comparaison.png" alt="ML Benchmark RMSE and MAE">
+                        <span class="cs-figure-caption">Python ML Track — Raw test RMSE and MAE across baselines, OLS, and ML models (n = 15,146)</span>
+                    </div>
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/ml_importance_xgb.png" alt="XGBoost Permutation Importance">
+                        <span class="cs-figure-caption">Python ML Track — Grouped permutation importance (XGBoost, Top 12 features)</span>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>Ablation confirms econometrics:</strong> dropping <code>saison</code> and <code>atm_label</code> slightly improves <code>XGBoost</code> (<strong>RMSE = 0.5742, R² = 52.1%</strong>), matching the R HC3 Wald test findings.</li>
+                    <li><strong>Stratified error diagnosis:</strong> single-user crashes (17.4% of test) achieve near-zero error (<code>RMSE = 0.016</code>), while <strong>2.3%</strong> of crashes with 6+ users (buses/coaches) drive <strong>40.1%</strong> of total SSE.</li>
+                    <li><strong>Classification extension (<code>XGBClassifier</code>, <code>1</code> vs <code>2+</code> victims):</strong> <strong>ROC-AUC = 0.911</strong>, Accuracy = 85.4% (threshold 0.50); CV-tuned threshold <code>0.34</code> → <strong>Recall = 79.7%</strong> (<code>F1 = 0.6771</code>).</li>
+                </ul>
+
+                <div class="cs-figures-grid">
+                    <div class="cs-figure-box">
                         <img src="assets/projects/accidents/diag_modele.png" alt="Model diagnostic plots">
-                        <span class="cs-figure-caption">Statistical model regression diagnostics & residual assumptions testing</span>
+                        <span class="cs-figure-caption">R Track — Statistical regression diagnostics &amp; residual assumptions testing</span>
                     </div>
                     <div class="cs-figure-box">
                         <img src="assets/projects/accidents/quanti_vma.png" alt="Speed limit vs casualties">
-                        <span class="cs-figure-caption">Empirical relationship between Posted Speed Limit (VMA) and casualty count</span>
+                        <span class="cs-figure-caption">R Track — Empirical relationship between Speed Limit (VMA) and casualty count</span>
                     </div>
                 </div>
+
+                <p><strong>2. Power BI Executive Reporting (2021–2025 — 5 interactive pages, <code>BAAC_DWH</code>):</strong></p>
                 <div class="cs-key-points">
                     <div class="cs-point-card">
-                        <strong>📊 Key Predictive Drivers</strong>
-                        <p>Speed limits, unlit rural roadways at night, and lateral collisions exhibited the highest predictive importance based on SHAP tree values.</p>
+                        <strong>📈 Reconciled Totals (0 variance)</strong>
+                        <p><strong>276,137</strong> crashes • <strong>633,262</strong> users • <strong>364,474</strong> victims • <strong>17,114</strong> fatalities • <strong>96,351</strong> hospitalized.</p>
                     </div>
                     <div class="cs-point-card">
-                        <strong>💻 Technical Deliverables</strong>
-                        <p>Modular Python training codebase, reproducible Quarto analytics notebooks, and interactive geospatial mapping dashboards.</p>
+                        <strong>🚨 Key BI Insights</strong>
+                        <p>Street lighting cuts nighttime lethality by <strong>3.8×</strong> (3.77 vs 14.41 fatalities / 100 crashes). In cars, lethality drops from <strong>20.79%</strong> unbelted to <strong>1.68%</strong> belted (reporting bias documented).</p>
+                    </div>
+                </div>
+                <div class="cs-figures-grid">
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/powerbi_page1_vue_ensemble.png" alt="Power BI Overview 2021-2025">
+                        <span class="cs-figure-caption">BI Track (Page 1) — 2021–2025 Executive Overview: KPIs, monthly/hourly trends &amp; lethality matrix</span>
+                    </div>
+                    <div class="cs-figure-box">
+                        <img src="assets/projects/accidents/powerbi_page3_conditions_routes.png" alt="Power BI Conditions & Roads">
+                        <span class="cs-figure-caption">BI Track (Page 3) — Lighting, weather, road network &amp; collision lethality breakdown</span>
                     </div>
                 </div>
             `,
             evidences: [
                 {
+                    comp: "C1 • Business Intelligence & Executive Reporting",
+                    text: "SQL Server Kimball constellation warehouse (2021–2025, 1.9M rows), dual SSIS + Python API ETL, multi-road bridge table (BRIDGE_ACCIDENT_LIEU), zero-variance reconciliation, and 5-page Power BI dashboard (DAX)."
+                },
+                {
                     comp: "C2 • Exploratory Data Analysis & Predictive Machine Learning",
-                    text: "Complete end-to-end supervised machine learning pipeline: large-scale real-world data cleaning, multivariate EDA, multi-model evaluation (Random Forest, XGBoost), hyperparameter tuning, and precision-recall trade-off analysis."
+                    text: "End-to-end R statistical & spatial modeling (stepAIC, HC3, Moran's I, Geary's C) paired with leak-free Python ML benchmarking (kNN, Random Forest, XGBoost), ablation study, permutation importance, and ROC-AUC = 0.911 classifier."
                 },
                 {
                     comp: "C3 • Relational Database Architecture & Advanced SQL",
-                    text: "Relational data schema engineering, joining complex heterogeneous tables, enforcing integrity constraints, and structuring high-performance analytical views."
+                    text: "3NF reverse-engineering of BAAC files (4 core entities + 28 REF_* lookup tables), 3-layer STAGING/ODS/DWH design, incremental loading indexes, and T-SQL data quality audits."
                 }
             ]
         }
